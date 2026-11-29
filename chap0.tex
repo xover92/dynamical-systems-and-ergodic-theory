@@ -1,35 +1,61 @@
 \chapter*{Main definitions}
 \section*{Fundamental definition}
+
+In order to get a general idea of what we are going to study in the following sections, we can say that a Dynamical System simply is a system whose time evolution is described by a mathematical function. Examples include the swinging of a clock pendulum, the flow of water in a pipe, the random motion of particles in the air and even the global weather. 
+
 \begin{definition}
-    A dynamical system (DS) over the set M(usually called phase space or reference space) is a family ${\phi^t}_{t\in\mathbb{G}}$ of transformations $\phi^t:M\rightarrow M$ with the (semi)group property:
+    A Dynamical System (DS) over the set M (usually called phase space or reference space) is a family $\{{\phi^t}\}_{t\in\mathbb{G}}$ of transformations $\phi^t:M\rightarrow M$ with the (semi)group property:
     \begin{equation*}
         \phi^0=id_M
     \end{equation*}
     \begin{equation*}
         \phi^{t+s}=\phi^s\circ \phi^t
     \end{equation*}
-    Note: $\mathbb{G}$ must be a commutative semigroup with neutral element with respect to the "+" operation. In practice, for the contents of this course, $\mathbb{G}=\mathbb{R},\,\mathbb{R}^+_0,\,\mathbb{Z},\,\mathbb{N}$
+    where $\mathbb{G}$ must be a commutative (semi)group with neutral element with respect to the "+" operation. 
 \end{definition}
 
-\begin{observation}
-Differential equations not depending on time derivatives satisfy the definition.
-\end{observation}
+\begin{recall}{Semigroups and Groups}
+A group is a pair $(G, +)$ where $G$ is a set and $+$ is a binary operation such that: 
+\begin{itemize}
+    \item[$\circ$] For each $a, b, c$ in $G$, $+$ is associative:
+    \begin{equation}
+        (a+b)+c=a+(b+c)
+    \end{equation}
+    \item[$\circ$] There exists a neutral element $u \in G$ such that:
+    \begin{equation}
+        \forall a \in G, a+u=u+a=a
+    \end{equation}
+    \item[$\circ$] For each element $a$ in $G$, there exists an inverse $a^{-1}$ such that:
+    \begin{equation}
+        a + a^{-1} = a^{-1} + a = u
+    \end{equation}    
+\end{itemize}
+A semigroup is just a pair $(G, +)$, where $G$ is a set and $+$ is an associative operation, the existence of inverse and neutral elements are not given for granted.
+\end{recall}
 
-Usually the formalism is that, say x is the state now (meaning at $t=0$), then the state at time t is given by $\phi^t(x)$. 
+This definition of Dynamical System is very broad and general, but in practice, for the content of this course, the (semi)group $\mathbb{G}$ will be one of the classic $\mathbb{R},\,\mathbb{R}^+_0,\,\mathbb{Z},\,\mathbb{N}$, and the $+$ operation will simply be the addition. Furthermore, most of the Dynamical System we will study are Ordinary Differential Equation (ODE), for example $m\dot{x}^2=-kx$, and iterated maps, for example $x_{n+1}=rx_n(1-x_n)$. 
+
+Before proceeding, it is important to make a formal distinction between Dynamical Systems whose time evolution is continuos and those whose evolution involves discrete time steps. 
 
 \begin{definition}
-    If $\mathbb{G}=\mathbb{R},\mathbb{R}^+_0$, then $\phi^t$ is called the flow of the DS. if, instead, $\mathbb{G}=\mathbb{Z},\mathbb{N}$ usually you rename it as $T=\phi^1,\,n=t$ where T is called a map.
+    Let $(M, \{\phi^t\}_{t \in \mathbb{G}})$, be a Dynamical Systems, if $\mathbb{G}=\mathbb{R},\mathbb{R}^+_0$, then $\phi^t$ is called the flow of the DS. 
+    Instead, if $\mathbb{G}=\mathbb{Z},\mathbb{N}$, usually the flow at time $t=1$ is renamed is such way: $T=\phi^1$ and $T$ is called a map.
 \end{definition}
-\begin{observation}
-    This is due to the fact that by just knowing T you can have enough information to know the future of the system, since \begin{equation*}
-    \phi^t=(\phi^1)^n=\underbrace{\phi^1\circ\phi^1....\circ\phi^1}_{\text{n times}}=T^n
-    \end{equation*}
-\end{observation}
-Note that from now on if $n$ is an integer exponent it means to use the transformation $n$ times. Also, if T is invertible(bijective) we denote, for $n\in\mathbb{Z}^+$:\begin{equation*}
+
+Note that once the map $T$ of a DS is knows, we have enough information to know the future of the system, since:
+\begin{equation*}
+\phi^t=(\phi^1)^n=\underbrace{\phi^1\circ\phi^1....\circ\phi^1}_{\text{n times}}=T^n
+\end{equation*}
+
+From now on if $n$ is an integer exponent it means to use the transformation $n$ times. Also, if $T$ is invertible(bijective) we denote, for $n\in\mathbb{Z}^+$:
+\begin{equation*}
     T^{-n}=\underbrace{T^{-1}\circ T^{-1}.....\circ T^{-1}}_{\text{n times}}
 \end{equation*}
-Observe that $\forall n,\,m\in\mathbb{Z}$:
+
+The invertibility of $T$ is a strong property, it means that by knowing $T$ you surely know $T^{-1}$, thus the evolution of the system can be studied not only for forward times, but also for backward, meaning that one can study both the future and the past of the system.
+
+Lastly, observe that $\forall n,\,m\in\mathbb{Z}$:
 \begin{equation*}
     T^{n+m}=T^n\circ T^m
 \end{equation*}
-Notice that by having T be invertible, it means that by knowing it you can also go back in time, and as such you know everything about the system; we will see both bijective and not in this course. 
+

@@ -12,6 +12,7 @@
 \usepackage{amsthm}
 \usepackage{listings}
 \usepackage[numbered,framed]{matlab-prettifier}
+\usepackage[most]{tcolorbox}
 
 \usetikzlibrary{arrows.meta, decorations.markings, calc, shapes.geometric}
 \usetikzlibrary{external, calc}
@@ -47,6 +48,29 @@
 
 \providecommand*{\propositionautorefname}{Proposition}
 \providecommand*{\exampleautorefname}{Example}
+
+
+\tcbset{
+  every box/.style={
+    code={\tikzset{external/export=false}}
+  }
+}
+
+% Recall ambient
+\newtcolorbox{recall}[2][]{
+  enhanced,
+  breakable,
+  colback=gray!7,         
+  frame hidden,            
+  arc=3pt,                 
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  before skip=10pt, after skip=10pt,
+  fonttitle=\bfseries\small\sffamily,
+  coltitle=black!80,       
+  title={Background\ifstrempty{#2}{}{ - #2}},
+  #1
+}
+
 
     % Macro: phase portrait of x' = lambda x, y' = mu y
 % Usage: \phaseportrait{lambda}{mu}
@@ -523,9 +547,9 @@
 
 
 \include{chap0.tex}
-\include{chap1.tex}  
-\include{chap2.tex}
-\include{chap3.tex}
-\include{app.tex}
+% \include{chap1.tex}  
+% \include{chap2.tex}
+% \include{chap3.tex}
+% \include{app.tex}
 
 \end{document}
