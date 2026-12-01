@@ -1,21 +1,22 @@
 \chapter*{Main definitions}
-\section*{Fundamental definition}
 
-In order to get a general idea of what we are going to study in the following sections, we can say that a Dynamical System simply is a system whose time evolution is described by a mathematical function. Examples include the swinging of a clock pendulum, the flow of water in a pipe, the random motion of particles in the air and even the global weather. 
+\section*{Fundamental definition}       
+
+In order to get a general idea of what we are going to study in the following sections, we can say that a Dynamical System is simply a system whose time evolution is described by a mathematical function. Examples include the swinging of a clock pendulum, the flow of water in a pipe, the random motion of particles in the air and even the global weather. 
 
 \begin{definition}
-    A Dynamical System (DS) over the set M (usually called phase space or reference space) is a family $\{{\phi^t}\}_{t\in\mathbb{G}}$ of transformations $\phi^t:M\rightarrow M$ with the (semi)group property:
+    A Dynamical System (DS) over a set $M$ (usually called phase space or reference space) is a family $\{{\phi^t}\}_{t\in\mathbb{G}}$ of transformations $\phi^t:M\rightarrow M$ with the (semi)group property:
     \begin{equation*}
         \phi^0=id_M
     \end{equation*}
     \begin{equation*}
         \phi^{t+s}=\phi^s\circ \phi^t
     \end{equation*}
-    where $\mathbb{G}$ must be a commutative (semi)group with neutral element with respect to the "+" operation. 
+    where $\mathbb{G}$ must be a commutative (semi)group with neutral element with respect to an operation denoted by $+$. 
 \end{definition}
 
 \begin{recall}{Semigroups and Groups}
-A group is a pair $(G, +)$ where $G$ is a set and $+$ is a binary operation such that: 
+A group is a pair $(G, +)$ where $G$ is a set and $+$ is a binary operation $+ : G \times G \rightarrow G$ such that: 
 \begin{itemize}
     \item[$\circ$] For each $a, b, c$ in $G$, $+$ is associative:
     \begin{equation}
@@ -25,34 +26,34 @@ A group is a pair $(G, +)$ where $G$ is a set and $+$ is a binary operation such
     \begin{equation}
         \forall a \in G, a+u=u+a=a
     \end{equation}
-    \item[$\circ$] For each element $a$ in $G$, there exists an inverse $a^{-1}$ such that:
+    \item[$\circ$] For each element $a$ in $G$, there exists an inverse $-a$ such that:
     \begin{equation}
-        a + a^{-1} = a^{-1} + a = u
+        a + (-a) = (-a) + a = u
     \end{equation}    
 \end{itemize}
-A semigroup is just a pair $(G, +)$, where $G$ is a set and $+$ is an associative operation, the existence of inverse and neutral elements are not given for granted.
+A semigroup is just a pair $(G, +)$, where $G$ is a set and $+$ is an associative operation, the existence of inverse and neutral elements are not assumed.
 \end{recall}
 
-This definition of Dynamical System is very broad and general, but in practice, for the content of this course, the (semi)group $\mathbb{G}$ will be one of the classic $\mathbb{R},\,\mathbb{R}^+_0,\,\mathbb{Z},\,\mathbb{N}$, and the $+$ operation will simply be the addition. Furthermore, most of the Dynamical System we will study are Ordinary Differential Equation (ODE), for example $m\dot{x}^2=-kx$, and iterated maps, for example $x_{n+1}=rx_n(1-x_n)$. 
+This definition of Dynamical System is very broad and general, but in practice, for the content of this course, the (semi)group $\mathbb{G}$ will be one of the classic $\mathbb{R},\,\mathbb{R}^+_0,\,\mathbb{Z},\,\mathbb{N}_0$, and the $+$ operation will simply be the addition. Furthermore, most of the Dynamical Systems we will study arise from autonomous Ordinary Differential Equations (ODEs), such as the harmonic oscillator $m\ddot{x}=-kx$ (rewritten as a first-order system on the phase space $(x, \dot{x}) \in \mathbb{R}^2$), or iterated maps, such as the logistic map $x_{n+1}=rx_n(1-x_n)$. 
 
-Before proceeding, it is important to make a formal distinction between Dynamical Systems whose time evolution is continuos and those whose evolution involves discrete time steps. 
+Before proceeding, it is important to make a formal distinction between Dynamical Systems whose time evolution is continuous and those whose evolution involves discrete time steps. 
 
 \begin{definition}
-    Let $(M, \{\phi^t\}_{t \in \mathbb{G}})$, be a Dynamical Systems, if $\mathbb{G}=\mathbb{R},\mathbb{R}^+_0$, then $\phi^t$ is called the flow of the DS. 
-    Instead, if $\mathbb{G}=\mathbb{Z},\mathbb{N}$, usually the flow at time $t=1$ is renamed is such way: $T=\phi^1$ and $T$ is called a map.
+    Let $(M, \{\phi^t\}_{t \in \mathbb{G}})$, be a Dynamical System. If $\mathbb{G}=\mathbb{R},\mathbb{R}^+_0$, then $\phi^t$ is called the flow of the DS. 
+    Instead, if $\mathbb{G}=\mathbb{Z},\mathbb{N}$, usually the flow at time $t=1$ is usually denoted by $T:=\phi^1$ and $T$ is called a map.
 \end{definition}
 
-Note that once the map $T$ of a DS is knows, we have enough information to know the future of the system, since:
+Note that once the map $T$ of a DS is known, we have enough information to know the future of the system, since:
 \begin{equation*}
-\phi^t=(\phi^1)^n=\underbrace{\phi^1\circ\phi^1....\circ\phi^1}_{\text{n times}}=T^n
+\phi^n=(\phi^1)^n=\underbrace{\phi^1\circ\phi^1....\circ\phi^1}_{\text{n times}}=T^n
 \end{equation*}
 
-From now on if $n$ is an integer exponent it means to use the transformation $n$ times. Also, if $T$ is invertible(bijective) we denote, for $n\in\mathbb{Z}^+$:
+From now on if $n$ is an integer exponent it means to use the transformation $n$ times, note that if $n=0$, then $T^0=\mathrm{id}_M$. Also, if $T$ is invertible (i.e. bijective) we denote, for $n\in\mathbb{Z}^+$:
 \begin{equation*}
     T^{-n}=\underbrace{T^{-1}\circ T^{-1}.....\circ T^{-1}}_{\text{n times}}
 \end{equation*}
 
-The invertibility of $T$ is a strong property, it means that by knowing $T$ you surely know $T^{-1}$, thus the evolution of the system can be studied not only for forward times, but also for backward, meaning that one can study both the future and the past of the system.
+The invertibility of $T$ is a strong property, it means that the inverse map $T^{-1}$ exists, allowing us to evolve the system backward in time.
 
 Lastly, observe that $\forall n,\,m\in\mathbb{Z}$:
 \begin{equation*}
