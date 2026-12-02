@@ -457,3 +457,209 @@ We did speak a bit about measurable functions, let's define them correctly.
     \end{equation*}
     so, $Prob(\phi^t(x_0)\in A)=(\phi^t_*\mu)(A)$
 \end{observation}
+
+To find some of those MPDS, we may use the following theorem, which will give us a whole class of Lebesgue MPDS.
+
+\begin{theorem}[Divergence theorem for flows]
+    Suppose you have a flow \begin{equation*}
+    \phi^t:M\rightarrow M,\, M\subseteq\mathbb{R}^d(\Phi^d)
+    \end{equation*}
+    for the ODE $\dot{x}=f(x)$. Suppose $\phi^t(x)$ is a $C^2$ function for both $t$ and $x$. Then, for every $A\subseteq M,\, A$ measurable\footnote{$\nabla$ is the divergence.}: \begin{equation*}
+        \frac{d}{dt}Leb(\phi^t A)=\int_{\phi^t A} \nabla f(x)dLeb(x)
+    \end{equation*}
+        \begin{figure}[ht]
+            \centering
+            \begin{tikzpicture}[scale=1]
+                % ================= Left: A at time 0 =================
+                \fill[blue!4] (0,0) rectangle (3.6,3.2);
+                \draw[thick] (0,0) rectangle (3.6,3.2);
+                \node[font=\small] at (0.35,2.85) {$M$};
+
+                \draw[blue!70!black, thick, fill=blue!20] plot[smooth cycle] coordinates
+                    {(0.9,1.0) (1.8,0.7) (2.6,1.1) (2.7,1.9) (1.9,2.3) (1.0,2.0)};
+                \node[blue!70!black, font=\small] at (1.8,1.5) {$A$};
+                \node[font=\small] at (1.8,-0.5) {time $0$};
+
+                % ================= Arrow between the panels =================
+                \draw[-{Stealth[length=2.5mm]}, thick] (3.9,1.6) -- (5.1,1.6)
+                    node[midway, above, font=\small] {$\phi^t$};
+
+                % ================= Right: phi^t(A) =================
+                \begin{scope}[shift={(5.4,0)}]
+                    \fill[blue!4] (0,0) rectangle (3.6,3.2);
+                    \draw[thick] (0,0) rectangle (3.6,3.2);
+
+                    % A, faded, for comparison
+                    \draw[blue!70!black, dashed, thin] plot[smooth cycle] coordinates
+                        {(0.9,1.0) (1.8,0.7) (2.6,1.1) (2.7,1.9) (1.9,2.3) (1.0,2.0)};
+
+                    % phi^t(A): deformed and slightly larger
+                    \draw[red!70!black, thick, fill=red!20, fill opacity=0.7] plot[smooth cycle] coordinates
+                        {(0.6,0.8) (1.8,0.4) (3.0,0.8) (3.3,1.9) (2.2,2.7) (0.8,2.4)};
+                    \node[red!70!black, font=\small] at (1.9,1.55) {$\phi^tA$};
+                    \node[font=\small] at (1.8,-0.5) {time $t$};
+
+                    % outward flow through the boundary: f . n > 0
+                    \foreach \px/\py/\ex/\ey in {1.8/0.4/1.8/0.0, 3.0/0.8/3.3/0.55, 3.3/1.9/3.55/1.95,
+                                                2.2/2.7/2.4/3.0, 0.8/2.4/0.5/2.65, 0.6/0.8/0.3/0.55} {
+                        \draw[-{Stealth[length=1.8mm]}, thick, green!50!black] (\px,\py) -- (\ex,\ey);
+                    }
+                    \node[green!50!black, font=\scriptsize, align=center] at (1.8,3.5)
+                        {$f$ through $\partial(\phi^tA)$};
+                \end{scope}
+
+                % ================= Formula =================
+                \node[font=\small] at (4.5,-1.3)
+                    {$\dfrac{d}{dt}\,\mathrm{Leb}(\phi^tA)=\displaystyle\int_{\phi^tA}\nabla\!\cdot\! f\,d\mathrm{Leb}$};
+            \end{tikzpicture}
+            \caption{Divergence theorem for flows. The set $A$ (blue, dashed on the right) is carried by the flow to
+            $\phi^tA$ (red). Its volume changes at a rate equal to the flux of $f$ through the boundary of $\phi^tA$
+            (green arrows), which by the divergence theorem is the integral of $\nabla\cdot f$ over $\phi^tA$.
+            Here $\nabla\cdot f>0$, so the volume grows. If $\nabla\cdot f=0$ the volume is preserved.}
+            \label{fig:divergence_flow}
+        \end{figure}
+\end{theorem}
+\begin{proposition}[Corollary, also called Liuville's theorem]
+    If $\nabla f(x)$ is identically 0, then $\phi^t$ preserves the Lebesgue measure.
+\end{proposition}
+
+Recall that we are in the context of MPDS, for which $\mu(\phi^t A)=\mu(A)$ for all $t>0$, $A$ measurable, which in turn implies $\mu(\phi^{-t}A)=\mu(A)$, so, in the case of Liuville's theorem, we are making a claim about all times.
+
+\begin{example}[Autonomous Hamiltonian systems]
+    The most important physics example are autonomous hamiltonian systems, which are those for which:
+    \begin{equation*}
+        \begin{cases}
+            \dot{q}=\nabla_p H \\
+            \dot{p}=-\nabla_q H
+        \end{cases},\, H=H(p, q)\text{ on }M\subseteq\mathbb{R}^{2N}
+    \end{equation*}
+    In this case, $\dot{(q, p)}=f(q, p)$.
+    
+    Then, \begin{equation*}
+    \nabla f=\sum_{i=1}^{n}\left(\frac{\partial f}{\partial q_i}+\frac{\partial f}{\partial p_i}\right)=<\nabla_q H, \nabla_p H>_{\mathbb{R}^n}+<\nabla_p H, -\nabla_q H>_{\mathbb{R}^n}=0
+    \end{equation*}
+\end{example}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+        % ---- the space M (finite measure) ----
+        \fill[blue!4] (0,0) rectangle (6,4);
+        \draw[thick] (0,0) rectangle (6,4);
+        \node[font=\small] at (0.45,3.65) {$M$, $\mu(M)<\infty$};
+
+        % ---- the set A ----
+        \draw[blue!70!black, thick, fill=blue!20] plot[smooth cycle] coordinates
+            {(0.8,0.8) (2.0,0.6) (2.8,1.3) (2.5,2.3) (1.4,2.6) (0.7,1.8)};
+        \node[blue!70!black, font=\small] at (1.2,2.15) {$A$};
+
+        % ---- orbit of x: leaves A and comes back ----
+        \fill (1.3,1.3) circle (2pt) node[below left, font=\scriptsize] {$x$};
+        \fill (3.4,0.9) circle (2pt) node[below, font=\scriptsize] {$T(x)$};
+        \fill (4.9,2.0) circle (2pt) node[right, font=\scriptsize] {$T^2(x)$};
+        \fill (4.0,3.1) circle (2pt) node[above, font=\scriptsize] {$T^3(x)$};
+        \fill[red!70!black] (2.0,1.6) circle (2.4pt)
+            node[above right, font=\scriptsize] {$T^n(x)\in A$};
+
+        \draw[-{Stealth[length=2mm]}, gray, thick, shorten >=3pt, shorten <=3pt]
+            (1.3,1.3) to[bend right=15] (3.4,0.9);
+        \draw[-{Stealth[length=2mm]}, gray, thick, shorten >=3pt, shorten <=3pt]
+            (3.4,0.9) to[bend right=15] (4.9,2.0);
+        \draw[-{Stealth[length=2mm]}, gray, thick, shorten >=3pt, shorten <=3pt]
+            (4.9,2.0) to[bend right=15] (4.0,3.1);
+        \draw[-{Stealth[length=2mm]}, gray, thick, dashed, shorten >=3pt, shorten <=3pt]
+            (4.0,3.1) to[bend right=25] (2.0,1.6);
+        \node[gray, font=\scriptsize] at (3.0,2.9) {$\cdots$};
+    \end{tikzpicture}
+    \caption{Poincar\'e recurrence. Almost every point $x\in A$ leaves $A$, wanders through $M$,
+    and after some $n=n(x)$ steps comes back to $A$: $T^n(x)\in A$. Arrows are the jumps of the orbit.}
+    \label{fig:poincare_recurrence}
+\end{figure}
+
+\begin{theorem}[Poincarè's recurrence theorem for maps]
+    Suppose $(M, \mu, T)$ is a MPDS with $\mu(M)<\infty$.
+    
+    Then, for all measurable $A\subseteq M$, for $\mu-a.e. x\in A,\, \exists n=n(x)$\footnote{$\mu-a.e.\,$ means almost every relative to $\mu$.} such that $T^n(x)\in A$.
+\end{theorem}
+\begin{proof}
+    Without loss of generality (WLG) we will assume $\mu(A)>0$, since for sets for which $\mu=0$ there would be nothing to prove, as they are already accounted for by the "almost everywhere" condition.
+
+    First, we set $B$ as the set of non-returning points, so: \begin{equation*}
+        B=\{x\in A| T^n(x)\notin A, \forall n>0\}
+    \end{equation*}
+    
+    To prove the thesis, we need to prove that $\mu(B)=0$. We will do so by contradiction. 
+    
+    RAA We start by assuming $\mu(B)>0$. At this point, we must observe that, if $B, T^{-1}B....T^{-n}B$ are pairwise disjoint, considering that we are dealing with a MPDS and that we are assuming a positive measure for B:
+    \begin{equation*}
+        \mu(M)\geq \mu(\bigcup_{n\in\mathbb{Z}^+}T^{-n}B)=\sum_{n\geq 1}\underset{=\mu(B)}{\mu(T^{-n}B)}=\infty
+    \end{equation*}
+    but by hypothesis $\infty > \mu(M)$, so the theorem is a direct consequence of the aforementioned claim: we must prove it.
+    
+    To prove that, under the theorem's hypotheses, $B, T^{-1}B....T^{-n}B$ are pairwise disjoint, we must first to prove a weaker proposition, namely: \begin{equation*}
+        B\cap T^{-k}B=\emptyset\,\forall k\in\mathbb{Z}^+
+    \end{equation*}
+    this is easily proven by contradiction: if it wasn't true, $\exists x\in B\cap T^{-k}B$ for some k, which means $x\in B$, and $x\in T^{-k}B$; this directly implies that $T^k(x)\in B\subseteq A$ which is a contradiction of the very definition of B as the set of non-returning points.
+
+    We will then prove that under the theorem's hypothesis: \begin{equation*}
+        B,\, T^{-1}B\,....\,T^{-n}B \text{ are pairwise disjoint}
+    \end{equation*}
+    again by contradiction; suppose that they are not disjoint, so $T^{-i}B\cap T^{-j}B\neq\emptyset$ for some $i>j$\footnote{Obviously they cannot be the same, and one has to be greater than the other. i and j are just names after all.}: this means that $\exists y\in T^{-i}B\cap T^{-j}B$. Then, $T^j (y)\in B$, and also $T^{i-j}(T^j(y))\in B \iff T^j(y)\in B\cap T^{-(i-j)}B$, which is a contradiction because it is against the weaker proposition we just proved. 
+    \begin{figure}[ht]
+        \centering
+        \begin{tikzpicture}[scale=1]
+            % ---- the space M, with finite measure ----
+            \fill[blue!4] (0,0) rectangle (10,4.2);
+            \draw[thick] (0,0) rectangle (10,4.2);
+            \node[font=\small, anchor=north west] at (0.1,4.1) {$M$, $\mu(M)<\infty$};
+
+            % ---- B and its preimages: same area (1.4 x 1.2 = 1.68), different shapes ----
+            \draw[blue!70!black, thick, fill=blue!25] (0.7,1.0) rectangle (2.1,2.2);
+            \node[blue!70!black, font=\small] at (1.4,1.6) {$B$};
+
+            \draw[red!70!black, thick, fill=red!25] (3.0,0.5) rectangle (4.2,1.9);
+            \node[red!70!black, font=\small] at (3.6,1.2) {$T^{-1}B$};
+
+            \draw[orange!80!black, thick, fill=orange!30] (5.2,1.9) rectangle (6.6,3.1);
+            \node[orange!80!black, font=\small] at (5.9,2.5) {$T^{-2}B$};
+
+            \draw[green!50!black, thick, fill=green!25] (7.4,0.6) rectangle (9.0,1.65);
+            \node[green!50!black, font=\small] at (8.2,1.12) {$T^{-3}B$};
+
+            % ---- T maps each set onto the previous one ----
+            \draw[-{Stealth[length=2.2mm]}, thick] (3.0,1.2) -- (2.15,1.5)
+                node[midway, above, font=\scriptsize] {$T$};
+            \draw[-{Stealth[length=2.2mm]}, thick] (5.2,2.4) -- (4.25,1.6)
+                node[midway, above left, font=\scriptsize] {$T$};
+            \draw[-{Stealth[length=2.2mm]}, thick] (7.4,1.1) -- (6.65,2.3)
+                node[midway, above right, font=\scriptsize] {$T$};
+
+            % ---- weak claim: B is disjoint from every T^{-k}B (blue dashed arcs, below) ----
+            \draw[blue!70!black, dashed, thin, -{Stealth[length=1.8mm]}] (1.4,1.0) to[bend right=25] (3.6,0.5);
+            \draw[blue!70!black, dashed, thin, -{Stealth[length=1.8mm]}] (1.4,1.0) to[bend right=30] (8.2,0.6);
+            \node[blue!70!black, font=\scriptsize, fill=white, inner sep=1pt] at (4.0,-0.35)
+                {$B\cap T^{-k}B=\emptyset$ for all $k\geq1$};
+
+            % ---- consequence: T^{-j}B and T^{-i}B are disjoint (grey arc, above) ----
+            \draw[gray, dashed, thin, <->] (3.6,1.9) to[bend left=25] (5.9,3.1);
+            \node[gray, font=\scriptsize, fill=white, inner sep=1pt] at (4.3,3.7)
+                {$T^{-j}B\cap T^{-i}B=\emptyset$ (apply $T^j$)};
+
+            % ---- equal measure ----
+            \node[font=\small] at (5,-1.1) {$\mu(B)=\mu(T^{-1}B)=\mu(T^{-2}B)=\cdots$};
+        \end{tikzpicture}
+        \caption{Proof of Poincar\'e recurrence. The set $B$ of non-returning points is disjoint from all its preimages
+        $T^{-k}B$ (blue). If $T^{-i}B$ and $T^{-j}B$ had a common point $y$ with $i>j$, then $T^j(y)\in B\cap T^{-(i-j)}B$, which is
+        empty: so all the sets $B,T^{-1}B,T^{-2}B,\dots$ are pairwise disjoint (grey). They all have measure $\mu(B)>0$,
+        so their union would have infinite measure inside $M$, contradicting $\mu(M)<\infty$.}
+        \label{fig:poincare_recurrence_proof}
+    \end{figure}
+\end{proof}
+\begin{proposition}[Corollary\footnote{Actually a porism}]
+    Under the same hypotheses, $\mu-a.e. x\in A$ has infinitely many returns to A. In math \begin{equation*}
+        \exists (n_j)_{j\in \mathbb{Z}},\text{ strictly increasing (depending on x) such that }T^{n_j(x)}\in A\forall j\in\mathbb{Z}^+
+    \end{equation*}
+\end{proposition}
+\begin{proof}
+    $(M, \mu, T^k)$ satisfies the hypotheses of the previous theorem $\forall k>0$, so $\exists C_k\subseteq A,\, \mu(C_k)=\mu(A)$ ($C_K=A\setminus B_k$, where $B_k$ is the set of non-returning points for $T^k$) such that $\forall x\in C_k \exists j\in \mathbb{Z}^+$ such that $T^{kj}(x)\in A$. At this point, we may say $C_{\infty}=\cap_k C_k$, then $\mu(C_{\infty})=\mu(A)$. In other words, the set of points that do not return infinite times has measure 0.
+\end{proof}
