@@ -14,7 +14,7 @@
 \usepackage[numbered,framed]{matlab-prettifier}
 
 \usetikzlibrary{arrows.meta, decorations.markings, calc, shapes.geometric}
-\usetikzlibrary{external, calc}
+\usetikzlibrary{external, calc, positioning}
 \tikzexternalize[prefix=tikz-cache/]
 
 \pgfplotsset{compat=1.18}
@@ -518,7 +518,48 @@
 }
 
 \begin{document}
-\maketitle
+\begin{titlepage}
+    \thispagestyle{empty}
+
+    \begin{figure}[H]
+        \vspace{-1.5cm}
+        \centering
+        \includegraphics[scale=0.08]{img/logo_unibo.png}
+    \end{figure}
+
+    \begin{center}
+        \bf Physics
+    \end{center}
+
+    \begin{center}
+        \huge{\bf Dynamical systems and ergodic theory}
+    \end{center}
+
+    \begin{center}
+        \includegraphics[width=0.85\textwidth]{img/lorentz_attractor.png}
+    \end{center}
+
+    \noindent
+    \begin{minipage}[t]{0.47\textwidth}
+        {\large Lectures held by \\[2mm]
+            \bf Marco Lenci}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.47\textwidth}
+        \raggedleft
+        {\large Notes by \\[2mm]
+            \bf Francesco Colombo, Yuri Del Giudice, Paolo Forni}
+    \end{minipage}
+
+    \begin{center}
+        \large{Academic Year 2026/27}
+    \end{center}
+
+\end{titlepage}
+
+\newpage
+\thispagestyle{empty}
+\null
 \tableofcontents
 
 

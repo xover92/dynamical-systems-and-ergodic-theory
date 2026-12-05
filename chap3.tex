@@ -663,3 +663,251 @@ Recall that we are in the context of MPDS, for which $\mu(\phi^t A)=\mu(A)$ for 
 \begin{proof}
     $(M, \mu, T^k)$ satisfies the hypotheses of the previous theorem $\forall k>0$, so $\exists C_k\subseteq A,\, \mu(C_k)=\mu(A)$ ($C_K=A\setminus B_k$, where $B_k$ is the set of non-returning points for $T^k$) such that $\forall x\in C_k \exists j\in \mathbb{Z}^+$ such that $T^{kj}(x)\in A$. At this point, we may say $C_{\infty}=\cap_k C_k$, then $\mu(C_{\infty})=\mu(A)$. In other words, the set of points that do not return infinite times has measure 0.
 \end{proof}
+
+We proved both the theorem and the corollary in a discrete time setting, which makes the proof easier; we shall also give the result for continuous time: in this case, we are using a formulation of said theorem that includes the corollary.
+
+\begin{theorem}[Poincarè theorem for flows]
+  Suppose $(M, \mu, \{ \phi^t \}_{t\in\mathbb{R}})$ is a MPDS and $\mu(M)<M$, then $\forall$A measurable, for $\mu-a.e.\,x\in A\exists (t_j)_{j\in\mathbb{Z}^+}$ diverging (i.e. going to infinity) such that $\phi^{t_j}(x)\in A$
+\end{theorem}
+\begin{proof}
+    HW
+\end{proof}
+
+\section{Ergodicity}
+
+Ergodicity gives the name to this chapter, and it is a fairly recent concept: it was formalized by Boltzmann in 1877 and then kind of brought back to light by Birkoff and Von Neumann (independently) in 1931. In this section, we start to analyze said concept. To do so, we must build a whole theory.
+
+\begin{definition}
+    Given a dynamical system on a $(M, \mu)$ and an observable\footnote{I will use interchangeably the words "observable" and "function" to mean anything that, from the space $M$, gives a real number.}  $f:M\rightarrow \mathbb{R}$, the time average or Birkhoff average of f is defined as: \begin{itemize}
+        \item in the case of discrete time, with a map T: $f^*(x)=\lim_{n\rightarrow\infty}\frac{1}{n}\sum_{k=0}^{n-1}f(T^k(x))$;
+        \item in the case of continuous time, with a flow $\phi^t$: $f^*(x)=\lim_{t\rightarrow\infty}\frac{1}{t}\int_{0}^{t}f(\phi^s(x))ds$
+    \end{itemize}
+\end{definition}
+
+From now on, we will only work with MPDSs with $\mu(M)=1$; the idea, as aleady stated, is to deal with probabilistic problems; nonetheless, sometimes I will still use the hypothesis if it is particularly important, as is the case for the following theorem.
+
+\begin{theorem}[Birkhoff's ergodic theorem]
+    Given a MPDS with $\mu(M)=1$, if any function $f\in L^1(M, \mu)$\footnote{$f\in L^1$ means a function $f:M\rightarrow \mathbb{R}$ with $\int_M |f|d\mu<\infty$}, then: \begin{itemize}
+        \item $f^*(x)$ exists, for $\mu-a.e.$ x;
+        \item $\int_M f^*d\mu=\int_M fd\mu$
+    \end{itemize}
+\end{theorem}
+\begin{proof}
+    The proof will not be dealt with in this course, although it could be an exam project to look at it or at it's history; nonetheless, maybe in some newer version we could give the heuristics. %paolo vedi tu se è un approfondimento sensato
+\end{proof}
+
+From this theorem stems the definition of ergodic. 
+
+\begin{definition}
+    A MPDS with $\mu(M)=1$ is called ergodic when $\forall f \in L^1,\,f^*(x)=const.$, $\mu-a.e.$ \footnote{From now on, sometimes I will use mod $\mu$ to mean $\mu-a.e.$}
+\end{definition}
+
+\begin{definition}
+    A (measurable) set A is called invariant $(\mod \mu)$ if\footnote{$A\triangle B=(A\cup B)\setminus (A\cap B)$; this is called symmetric difference
+    \begin{tikzpicture}[baseline=(current bounding box.center), scale=0.35]
+        % Region A \ B: points of A that are not in B
+        \begin{scope}
+        \clip (-0.6,0) circle (1);
+        \fill[gray!60] (-3,-3) rectangle (3,3);
+        \fill[white] (0.6,0) circle (1);
+        \end{scope}
+        % Region B \ A: points of B that are not in A
+        \begin{scope}
+        \clip (0.6,0) circle (1);
+        \fill[gray!60] (-3,-3) rectangle (3,3);
+        \fill[white] (-0.6,0) circle (1);
+        \end{scope}
+        % Outlines of the two sets
+        \draw (-0.6,0) circle (1);
+        \draw (0.6,0) circle (1);
+        % Labels
+        \node[font=\tiny] at (-1.3,0) {$A$};
+        \node[font=\tiny] at (1.3,0) {$B$};
+    \end{tikzpicture}
+    \ Shaded area: points belonging to exactly one of the two sets $A$ and $B$.%
+    }: \begin{equation*}
+        \forall t>0,\, \mu(\phi^{-t}A \triangle A)=0
+    \end{equation*}
+    which could also be said as \begin{equation*}
+        \phi^{-t}A=A \mod \mu
+    \end{equation*}, so these sets are the same up to a measure 0 dymmetric difference.
+\end{definition}
+
+\begin{definition}
+    A measurable function $f:M\rightarrow \mathbb{R}$ is called invariant mod $\mu$ if: \begin{equation*}
+        \forall t>0,\, f\circ\phi^t=f \mod \mu
+    \end{equation*} 
+\end{definition}
+
+\begin{observation}
+    An invariant set A is invariant mod $\mu\iff 1_A$ (its indicator function) is invariant $\mod \mu$
+\end{observation}
+
+\begin{proposition}
+    $f^*$ is an invariant function.
+\end{proposition}
+\begin{proof}
+    We will only prove it for discrete times. HW: prove the same for continuous time.
+
+    By definition, \begin{equation*}
+    f^*(x)=\lim_{n\rightarrow \infty}\frac{1}{n}\sum_{k=0}^{n-1}f\circ T^k(x)
+    \end{equation*} 
+    We want to prove $f^*=f^*\circ T$
+
+    To do so, first we must take an x for which $f^*(x)$ exists\footnote{This may seem pedantic. It is.}. Let's work from the definition of $f^*(T^k(x))$: \begin{align*}
+        f^*(T(x))&=\lim_{n\rightarrow\infty}\frac{1}{n}\sum_{k=0}^{n-1}f(\underbrace{T^k(T(x))}_{T^{k+1}(x)})=\\
+        \lim_{n\rightarrow\infty}\frac{1}{n}\sum_{j=1}^{n}f(T^j(x))&=\lim_{n\rightarrow\infty}\left(\frac{1}{n}\sum_{j=0}^{n}f(T^j(x))-\frac{1}{n}f(x)\right)
+    \end{align*}
+    At this point, we must make some observations related to the limit. First of all, $\lim_{n\rightarrow\infty}\frac{f(x)}{n}=0$, so we can cancel that term. Then, we may also notice that \begin{equation*}
+        \lim_{n\rightarrow\infty}\frac{n+1}{n}\frac{1}{n+1}=\frac{1}{n+1}
+    \end{equation*}
+    so, if we plug both those observation in, we find \begin{equation*}
+        f^*(T(x))=\lim_{n\rightarrow\infty}\frac{1}{n+1}\sum_{j=0}^{n}f(T^j(x))=f^*(x)
+    \end{equation*}
+    where the last equality is true because, at the limit, $n$ and $n+1$ are just names, and the important part is the relation between them.
+\end{proof}
+
+Now, we will remind a mathematical definition which we will need to give a proper definition of ergodicity.
+
+\begin{definition}
+    $f\in \underset{p\in[1,\infty)}{L^p} \iff \int |f|^pd\mu<\infty$.
+\end{definition}
+
+Also, know that $L^p$ is a vector space normed\footnote{In the lecture, he quickly proved all the properties that determine that it's a norm but the triangular inequality, which is the hardest. I am not gonna do that though.} with $||f||_p=(\int |f|^p d\mu)^{\frac{1}{p}}$ and is also complete (i.e. a Banach space).
+
+Now, for the important part of our introduction to ergodicity: how its basic definition means more than what meets the eye.
+
+\begin{proposition}[equivalent definitions of ergodicity]
+    For a MPDS with a measure $\mu(M)=1$, the following definitions are equivalent
+    \begin{enumerate}
+        \item $\forall f\in L^1,\,f^*=const$ (ergodicity);
+        \item $\forall f\in L^1,\,f^*=\int fd\mu$;
+        \item if $f\in L^1$ is invariant, then f=const.;
+        \item if $p\in[1, \infty)$, then if $f\in L^p$ is invariant then f=const.;
+        \item if $A\subseteq M$, measurable is invariant, then $\mu(A)=\{0, 1\}$
+    \end{enumerate}
+    Notice that a few of "mod $\mu$"s were left unsaid, although you could argue that they are not necessary as equality between functions is always meant as an equality up to a zero-measure set.
+\end{proposition}
+\begin{proof}
+    \begin{figure}[ht]
+        \centering
+        % Flow chart of the proof: 1 -> 2 -> 3 -> 4 -> 5 -> 1
+        \begin{tikzpicture}[
+            >=Stealth,
+            node distance=1.4cm and 1.8cm,
+            numbox/.style={
+                rectangle,
+                draw,
+                thick,
+                minimum size=0.9cm,
+                align=center,
+                font=\bfseries
+            }
+        ]
+            % Numbered nodes arranged in a cycle
+            \node[numbox] (n1) {1};
+            \node[numbox, right=of n1] (n2) {2};
+            \node[numbox, right=of n2] (n3) {3};
+            \node[numbox, below=of n3] (n4) {4};
+            \node[numbox, left=of n4] (n5) {5};
+
+            % Forward implication arrows along the cycle
+            \draw[->, thick] (n1) -- (n2);
+            \draw[->, thick] (n2) -- (n3);
+            \draw[->, thick] (n3) -- (n4);
+            \draw[->, thick] (n4) -- (n5);
+            \draw[->, thick] (n5) -- (n1);
+        \end{tikzpicture}
+        \caption{Flow chart of the proof}
+        \label{fig:proof-flowchart}
+    \end{figure}
+
+    As shown in \autoref{fig:proof-flowchart}, we will go in order; we will keep the hardest for last, which is $5\Rightarrow1$. Showing this chain of logical propositions makes them become all \textit{if and only if}s because of the closed circle. Also, I will call the aforementioned const. "$\alpha$" for readability.  
+
+    So, let's start from $1\Rightarrow2$. Assuming 1. is true, we may write, using Birkhoff's ergodic theorem: \begin{equation*}
+        \int fd\mu=\int f^*d\mu=\int \alpha d\mu=\alpha \mu(M)=\alpha=f^*
+    \end{equation*}
+    and as such the proposition is verified if we only consider the first and the last term of the equality.
+
+    We shall proceed to prove $2\Rightarrow 3$. If f is invariant, then it is easy to prove \begin{equation*}
+        f^*=f
+    \end{equation*} 
+    by 2. and its proof, then: \begin{equation*}
+        f=f^*=\int fd\mu=\alpha
+    \end{equation*} which is the proposition's thesis.
+
+    Now on to $3 \Rightarrow 4$. By Holder's inequality\footnote{$\int fgd\mu\leq (\int |f|^p d\mu)^{1/p}(\int |g|^q d\mu)^{1/q}$ for all $f\in L^p,\, q\in L^q$ and $p, q\geq 1,\, \frac{1}{p}+\frac{1}{q}=1$} it's easy to prove that \begin{equation*}
+        L^p\subseteq L^1
+    \end{equation*} In fact, \begin{equation*}||f||_1=\int |f|\cdot1d\mu\leq\left(\int|f|^pd\mu\right)^{1/p}\left(\int 1^q d\mu\right)^{1/q}=||f||_p\end{equation*}
+    This completes the proof, because 4. states that the property of 3. is true for all p, but that is guaranteed by the function being in $L^1$ by the hypothesis of 3.
+    
+    Then we shall prove $4 \Rightarrow 5$. We have already observed that \begin{equation*}
+        A \text{ is invariant}\iff 1_A\text{ is invariant}
+    \end{equation*}
+    then, me may also notice that $1_A\in L^p$, so it fulfills the hypothesis of 4., and it must be equal to a constant. Considering the way the indicator function is defined, it must either be equal to 0 or to 1. This ends the proof because: \begin{align*}
+        1_A=0\Rightarrow A&=\emptyset\Rightarrow \mu(A)=0 \\
+        1_A=1\Rightarrow A&=M\Rightarrow \mu(A)=1
+    \end{align*}
+    where we omitted the mod $\mu$.\footnote{I am a bit unsure about this one specifically.}
+
+    \begin{figure}[ht]
+        \centering
+        \begin{tikzpicture}[scale=0.75]
+            % ================= Left: a non-constant g =================
+            \draw[-{Stealth}, gray] (-0.2,0) -- (4.6,0) node[right, font=\small] {$M$};
+            \draw[-{Stealth}, gray] (0,-0.2) -- (0,3.4) node[above, font=\small] {$g$};
+            \node[below, font=\scriptsize] at (0,-0.05) {$0$};
+            \node[below, font=\scriptsize] at (4.2,-0.05) {$1$};
+
+            % g(x) = 1.6 + 0.9 sin(3 x) + 0.5 cos(7 x), x in [0,4.2] (x scaled by 4.2)
+            \draw[thick, blue!70!black, domain=0:4.2, samples=80, smooth, variable=\x]
+                plot ({\x}, {1.6+0.9*sin(\x*40)+0.5*cos(\x*95)});
+            \node[blue!70!black, font=\small] at (3.9,3.0) {$g$};
+
+            % level l
+            \draw[red!70!black, dashed, thick] (0,1.4) -- (4.5,1.4)
+                node[right, font=\small] {$l$};
+
+            % sub level set {g <= l}: thick red pieces on the axis (approximate crossings)
+            \draw[red!70!black, line width=3pt] (0.45,0) -- (0.95,0);
+            \draw[red!70!black, line width=3pt] (1.85,0) -- (2.45,0);
+            \draw[red!70!black, line width=3pt] (3.2,0) -- (3.75,0);
+            \node[red!70!black, font=\small, below] at (2.1,-0.35) {$\{g\leq l\}$};
+            \node[font=\small, align=center] at (2.1,-1.2)
+                {$0<\mu(\{g\leq l\})<1$:\\g is not a.e.\ constant};
+
+            % ================= Right: constant g = c =================
+            \begin{scope}[shift={(7.2,0)}]
+                \draw[-{Stealth}, gray] (-0.2,0) -- (4.6,0) node[right, font=\small] {$M$};
+                \draw[-{Stealth}, gray] (0,-0.2) -- (0,3.4) node[above, font=\small] {$g$};
+                \node[below, font=\scriptsize] at (0,-0.05) {$0$};
+                \node[below, font=\scriptsize] at (4.2,-0.05) {$1$};
+
+                \draw[thick, blue!70!black] (0,1.6) -- (4.2,1.6);
+                \node[blue!70!black, font=\small, above] at (3.7,1.6) {$g=c$};
+
+                % level below c: empty set
+                \draw[red!70!black, dashed, thick] (0,0.8) -- (4.5,0.8)
+                    node[right, font=\small] {$l_1<c$};
+                % level above c: whole M
+                \draw[green!50!black, dashed, thick] (0,2.5) -- (4.5,2.5)
+                    node[right, font=\small] {$l_2\geq c$};
+                \draw[green!50!black, line width=3pt] (0,0) -- (4.2,0);
+
+                \node[font=\small, align=center] at (2.1,-1.2)
+                    {$\{g\leq l_1\}=\emptyset$, $\mu=0$\\$\{g\leq l_2\}=M$, $\mu=1$};
+            \end{scope}
+        \end{tikzpicture}
+        \caption{Sub-level sets $\{g\leq l\}$. Left: for a non-constant observable, some level $l$ cuts the
+        graph so that the sub-level set (red, on the axis) has measure strictly between $0$ and $1$.
+        Right: for a constant $g=c$, the sub-level set is empty below $c$ and the whole space from $c$ on, so its measure is always $0$ or $1$.}
+        \label{fig:sublevel_sets}
+    \end{figure}
+
+    Lastly, $5 \Rightarrow 1$. To prove this, we need to convince ourselves of the truthfulness of another proposition: that given an observable $g:M\rightarrow\mathbb{R}$ \begin{equation*}
+        g=const.\,\mu-a.e. \iff \forall l\in\mathbb{R}, \mu(\{x\in M| g(x)\leq l\}) \in\{0, 1\}
+    \end{equation*}
+    the aforementioned set is called the sub-level set, and is the set of points for which the function is lower than some quantity. To be convinced of such a proposition, look at \autoref{fig:sublevel_sets}. 
+    
+    Knowing the aforementioned proposition is true, let's prove the statement by contradiction. RAA if $f^*$ is not constant almost everywhere, then, per the last proposition,  $\exists l\in\mathbb{R}|0<\mu(\{x\in M|f^*(x)\leq l\})<1$. We call this sub-level set $A_l$. The existence of such an $A_l$, though, is not possible, since $A_l$ is invariant. In fact, excluding the "bad" points for which there is no $f^*(x)$, we can take a point $y$ in $T^{-1}A_l$. Its presence in $A_l$ implies $T(y)\in A_l$, but that implies (and is implied by) $f^*(T(y))\leq l$ since $f^*$ is invariant. But this means $y\in A_l$, so $T^{-1}A_l=A_l \mod\mu$, so $A_l$ is indeed invariant. Then, I can use 5.: $A_l$ being invariant implies its measure is either 0 or 1, but $A_l$ the hypothesis was the exact opposite of that, so we reached a contradiction.
+\end{proof}

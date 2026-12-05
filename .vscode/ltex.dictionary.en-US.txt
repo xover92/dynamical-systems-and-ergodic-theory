@@ -1,2 +1,4 @@
 bisectrix
 neighbourhood
+ergodic
+Ergodicity
