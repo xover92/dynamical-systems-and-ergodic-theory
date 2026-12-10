@@ -13,6 +13,8 @@
 \usepackage{listings}
 \usepackage[numbered,framed]{matlab-prettifier}
 \usepackage[most]{tcolorbox}
+\usepackage{framed}   
+\usetikzlibrary{patterns, decorations.pathmorphing}
 
 \usetikzlibrary{arrows.meta, decorations.markings, calc, shapes.geometric}
 \usetikzlibrary{external, calc}
@@ -56,20 +58,50 @@
   }
 }
 
+
 % Recall ambient
-\newtcolorbox{recall}[2][]{
-  enhanced,
-  breakable,
-  colback=gray!7,         
-  frame hidden,            
-  arc=3pt,                 
-  left=10pt, right=10pt, top=8pt, bottom=8pt,
-  before skip=10pt, after skip=10pt,
-  fonttitle=\bfseries\small\sffamily,
-  coltitle=black!80,       
-  title={Background\ifstrempty{#2}{}{ - #2}},
-  #1
+\definecolor{recallbg}{gray}{0.93}
+\newenvironment{recall}[2][]{%
+  \def\FrameCommand{\colorbox{recallbg}}%
+  \setlength{\fboxsep}{10pt}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore}%
+  {\bfseries\small\sffamily\color{black!80}%
+   Background\if\relax\detokenize{#2}\relax\else{} -- #2\fi\par}%
+  \vspace{4pt}%
+}{%
+  \endMakeFramed%
 }
+
+% % Recall ambient 
+% \newtcolorbox{recall}[2][]{
+%   colback=gray!7,
+%   colframe=gray!7,        
+%   boxrule=0pt,
+%   arc=3pt,
+%   left=10pt, right=10pt, top=8pt, bottom=8pt,
+%   before skip=10pt, after skip=10pt,
+%   fonttitle=\bfseries\small\sffamily,
+%   coltitle=black!80,
+%   colbacktitle=gray!7,    
+%   titlerule=0pt,
+%   toptitle=6pt, bottomtitle=0pt,
+%   title={Background\ifstrempty{#2}{}{ - #2}},
+%   #1
+% }
+
+% Recall ambient
+% \newtcolorbox{recall}[2][]{
+%   enhanced,
+%   colback=gray!7,         
+%   frame hidden,            
+%   arc=3pt,                 
+%   left=10pt, right=10pt, top=8pt, bottom=8pt,
+%   before skip=10pt, after skip=10pt,
+%   fonttitle=\bfseries\small\sffamily,
+%   coltitle=black!80,       
+%   title={Background\ifstrempty{#2}{}{ - #2}},
+%   #1
+% }
 
 
     % Macro: phase portrait of x' = lambda x, y' = mu y
@@ -546,7 +578,7 @@
 \tableofcontents
 
 
-% \include{chap0.tex}
+\include{chap0.tex}
 \include{chap1.tex}  
 % \include{chap2.tex}
 % \include{chap3.tex}
