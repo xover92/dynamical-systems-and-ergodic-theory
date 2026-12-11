@@ -6,8 +6,8 @@
     \centering
     \begin{tikzpicture}[scale=1.0]
         % Phase space M: all labels live inside it
-        \draw[thick, fill=blue!4] (0,0) ellipse (5.6 and 3.2);
-        \node[font=\large] at (-3.8,1.7) {$M$};
+        \draw[thick, fill=blue!4] (0,0) ellipse (4.5 and 3);
+        \node[font=\large] at (-4.2,1.7) {$M$};
 
         % Trajectory x(t,x_0): arc of the ellipse (X,Y) = (3 cos u, 1.6 sin u), u in degrees
         \draw[thick, blue!70!black, -{Stealth[length=2.4mm]}]
@@ -51,13 +51,13 @@ The most obvious example of a dynamical system is given by an Ordinary Different
     \dot{x}=f(x)
 \end{equation*}
 
-where $f$ is a function of the kind: $f:M\rightarrow\mathbb{R}^d$ and $M$ is a subspace of $R^d$, $M\subseteq\mathbb{R}^d$. 
+where $f$ is a function of the kind: $f:M\rightarrow\mathbb{R}^d$ and $M$ is a subset of $R^d$, $M\subseteq\mathbb{R}^d$. 
 
 Thus, what we are looking at is a curve $x(t)$ whose first time derivative $f(x)$ is a function of position, but not of time, as shown in \autoref{fig:aut_ode}. 
-The aforementioned problem ($\dot{x}=f(x)$) has, potentially, infinite solutions. What really interests us are Cauchy problems, more commonly known as IVPs, Initial Value Problems\footnote{This is true for the whole world, apart from Italy and France, which only call those Cauchy problems. The latter has obvious reasons to do so. Italy, on the other hand, hasn't got so many.}.
+The aforementioned problem ($\dot{x}=f(x)$) has, potentially, infinitly many solutions. What really interests us are Cauchy problems, more commonly known as IVPs, Initial Value Problems\footnote{This is true for the whole world, apart from Italy and France, which only call those Cauchy problems. The latter has obvious reasons to do so. Italy, on the other hand, hasn't got so many.}.
 
 \begin{definition}[Cauchy problem]
-    A Cauchy problem is given by the following linear system:
+    A Cauchy problem is given by the following system:
     \begin{equation}
     \begin{cases}
     \dot{x}=f(x) \\
@@ -67,22 +67,15 @@ The aforementioned problem ($\dot{x}=f(x)$) has, potentially, infinite solutions
     \end{equation}
 \end{definition}
 
-The Cauchy-Lipschitz theorem tells us that if the the function $f$ is Lipschitz continuous, which we assume, the solution exists, and it's unique. 
+The Cauchy-Lipschitz theorem tells us that if the function $f$ is Lipschitz continuous, which we assume, the solution exists, and it's unique\footnote{Actually, there is a second condition to the Cauchy-Lipschitz theorem, which states that the function $f$ must be continuous with respect to time, but this condition can be ignored in this context since we are considering autonomous ODEs}. 
 
 \begin{recall}{Lipschitz continuous functions}
-    Given two metric spaces $(X, d_X), (Y, d_Y)$, where $d_X$ denotes a metric on the space $X$ and $d_Y$ denotes a metric on the sapce $Y$, a function $f:X\rightarrow Y$ is Lipschitz continuous if there exists a constant $K\geq0$, $K \in \mathbb{R}$ such that
+    Given two metric spaces $(X, d_X), (Y, d_Y)$, where $d_X$ denotes a metric on the space $X$ and $d_Y$ denotes a metric on the space $Y$, a function $f:X\rightarrow Y$ is Lipschitz continuous if there exists a constant $K\geq0$, $K \in \mathbb{R}$ such that
     $\forall x_1, x_2 \in X$:
     \begin{equation}
-        d_Y(f(x_1, x_2)) \leq Kd_X(x_1, x_2)
+        d_Y(f(x_1), f(x_2)) \leq Kd_X(x_1, x_2)
     \end{equation}
 \end{recall}
-
-% \begin{figure}[ht]
-%     \centering
-%     \includegraphics[width=0.3\textwidth]{img/cap1/harmonic_oscillator.png}
-%     \caption{Representation of a harmonic oscillator.}
-%     \label{fig:harmonic_oscillator}
-% \end{figure}
 
 \begin{example}[Harmonic oscillator]
     The one dimensional harmonic oscillator, shown in \autoref{fig:harmonic_oscillator}, is a physical system in which a mass is attracted to the origin by a force $F$ which is proportional to the displacement $x$, $F=-kx$. The corresponding Cauchy problem is the following:
@@ -90,11 +83,12 @@ The Cauchy-Lipschitz theorem tells us that if the the function $f$ is Lipschitz 
     \begin{equation}
         \begin{cases}
         \ddot{x}=-w^2x \\
+        \dot{x(0)}=v_0 \\
         x(0)=x_0
         \end{cases}
     \end{equation}
 
-    At first glance, it may look like it does not fit the definition of a Cauchy problem, since it is a second order time derivative instead of a first one. Turns out, all high order ODEs may be reduced to a single order one. The trick is to rename the first order derivative, in this case:
+    At first glance, it may look like it does not fit the definition of a Cauchy problem, since it is a second order time derivative instead of a first one. Turns out, all high order ODEs may be reduced to a first order one. The trick is to rename the first order derivative, in this case:
 
     \begin{equation*}
         \begin{cases}
@@ -150,8 +144,8 @@ The Cauchy-Lipschitz theorem tells us that if the the function $f$ is Lipschitz 
         \node[blue!70!black, below=3pt] at (5.0,-1.2) {$x$};
 
         % Restoring force F = -kx, applied to the mass and pointing to equilibrium
-        \draw[-{Stealth[length=2.4mm]}, thick, red!70!black] (5,0.1) -- (3.8,0.1);
-        \node[red!70!black, above] at (4.4,0.5) {$F=-kx$};
+        \draw[-{Stealth[length=2.4mm]}, thick, red!70!black] (5,0.5) -- (3.8,0.5);
+        \node[red!70!black, above] at (4.4,0.6) {$F=-kx$};
 
         % Spring constant label
         \node[font=\small] at (2.0,0.85) {$k$};
@@ -163,9 +157,9 @@ The Cauchy-Lipschitz theorem tells us that if the the function $f$ is Lipschitz 
 
 \end{example}
 
-Other than uniqueness and existence of the solution to the Cauchy problem, we will also assume that all solutions are global, i.e. defined $\forall t\in\mathbb{R}$, which is a much more restrictive condition. While finding a problem for which uniqueness and existence are not true is quite hard, the same is not true for a Cauchy problem without a global solution.
+Other than uniqueness and existence of the solution to the Cauchy problem, we will also assume that all solutions are global, i.e. defined $\forall t\in\mathbb{R}$, which is a much more restrictive condition. While finding a problem for which uniqueness and existence are not true is quite hard, the same is not true for a Cauchy problem without a global solution. The following example illustrates this.
 
-\begin{example}[Non-global solution to a Cauchy problem]ù
+\begin{example}[Non-global solution to a Cauchy problem]
     Let's analyze the following Cauchy problem:
 
     \begin{equation*}
@@ -174,140 +168,233 @@ Other than uniqueness and existence of the solution to the Cauchy problem, we wi
             x(0)=1
         \end{cases}
     \end{equation*}
+
     where $M=\mathbb{R}$.
-    Solving it by abusing math a bit:
-    \begin{equation*}
-        \frac{dx}{dt}=x^2 \Leftrightarrow \frac{dx}{x^2}=dt\Leftrightarrow\int_1^x\frac{d\xi}{\xi^2}=\int_0^td\tau\Leftrightarrow\left[-\frac{1}{\xi}\right]^x_1=t  \Leftrightarrow 1-\frac{1}{x}=t\Leftrightarrow x=\frac{1}{1-t}
-    \end{equation*}
+    Solving it is quite easy if we abuse math a bit:
 
+    \begin{gather*}
+        \frac{dx}{dt}=x^2 \Leftrightarrow \frac{dx}{x^2}=dt\Leftrightarrow\int_{x_0}^x\frac{d\xi}{\xi^2}=\int_0^td\tau\Leftrightarrow\left[-\frac{1}{\xi}\right]^x_1=t \\
+        \Leftrightarrow 1-\frac{1}{x}=t\Leftrightarrow x=\frac{1}{1-t}
+    \end{gather*}
+
+    \begin{figure}[H]
     \centering
+    \tikzsetnextfilename{blow_up}
     \begin{tikzpicture}
-    \begin{axis}
-    % Plot left branch (x < 1)
-    \addplot [domain=-3:0.9, samples=100, blue, thick] {1/(1-x)};
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$t$}, ylabel={$x$},
+            xmin=-2, xmax=2.4,
+            ymin=-3, ymax=6,
+            xtick={-2,-1,0,1,2}, ytick={-2,-1,1,2,3,4,5},
+            width=0.75\textwidth, height=0.5\textwidth,
+            clip=true,
+            ]
+            % Branch for t < 1: contains the solution with x(0)=1
+            \addplot[domain=-2:0.8, samples=100, blue!70!black, thick] {1/(1-x)};
 
-    % Plot right branch (x > 1)
-    \addplot [domain=1.1:5, samples=100, blue, thick] {1/(1-x)};
+            % Branch for t > 1 (not reachable from x(0)=1): dashed
+            \addplot[domain=1.15:2.4, samples=100, blue!70!black, thick, dashed] {1/(1-x)};
 
-    % Draw vertical asymptote at x = 1
-    \draw [dashed, red, thick] (axis cs:1,-10) -- (axis cs:1,10);
-    \end{axis}
+            % Vertical asymptote t = 1
+            \draw[red!70!black, dashed, thick] (axis cs:1,-3) -- (axis cs:1,6);
+
+            % Initial condition x(0)=1
+            \addplot[only marks, mark=*, mark size=2pt, black] coordinates {(0,1)};
+            \node[above right, font=\small] at (axis cs:0,1) {$x(0)=1$};
+        \end{axis}
     \end{tikzpicture}
+    \caption{Plot of $x(t)=\frac{1}{1-t}$. The solution of the Cauchy problem with $x(0)=1$ lives on the solid branch and blows up as $t\to1^-$, so it is not defined for every $t\in\mathbb{R}$. The dashed branch is a different solution, not reachable from the initial condition.}
+    \label{fig:blow_up}
+    \end{figure}
 
-    As you can see, it blows up asymptotically at 1, so it is not a global solution.
-\end{example}
+    As you can see from \autoref{fig:blow_up}, it blows up as $t\to1^-$, so it is not defined $\forall t \in \mathbb{R}$, thus, it is not global.
 
-We shall now see the concept of flow.
+\end{example} 
 
-\begin{figure}[ht]
+% Even though the existence of a global solution is not given for granted, in many physical application it is true that one exists. For instance, suppose $M$ is a two-dimensional  domain and $f(x)$ is a smooth vector field defined $\forall x \in M$ which always points inside the phase space. Then we are assured that the solution is global, since the vector field cannot "escape" the domain, and it covers all of it. Finding physical systems which respect these conditions is not hard, think of a fluid which is attracted to a sink and moves spirally around it.  
+
+Global existence is not automatic, but it holds in many applications. The mechanism is that a solution which stays in a compact set cannot blow up. For instance, let $M\subset\mathbb{R}^2$ be compact and let $f$ be a smooth vector field on $M$ which never points outward. Then no trajectory can leave $M$ in the future, so the solution is defined for every $t\ge0$. A physical example is the damped oscillator $\ddot x=-\omega^2x-\gamma\dot x$: the energy $E=\frac12\dot x^2+\frac12\omega^2x^2$ decreases along trajectories, so each sublevel set $\{E\le E_0\}$ is a compact set that no trajectory can leave, and for small $\gamma$ the trajectories spiral towards the origin, as shown in \autoref{fig:global_solution}. 
+
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\textwidth]{img/cap1/flux.png}
-    \caption{Representation of flow.}
-    \label{fig:flow}
+    \tikzsetnextfilename{global_inward_field}
+    \begin{tikzpicture}[scale=1.0]
+        % Phase space M: compact domain
+        \draw[thick, fill=blue!4] (0,0) circle (2.8);
+        \node[font=\large] at (160:3.3) {$M$};
+
+        % Vector field f on the boundary, never pointing outward
+        \foreach \ang in {30,90,...,330} {
+            \draw[-{Stealth[length=2.2mm]}, thick, red!70!black] (\ang:2.8) -- (\ang:2);
+        }
+        \node[red!70!black, right=3pt] at (90:2.3) {$f$};
+
+        % Trajectory starting at x_0: spiral towards the fixed point
+        \draw[thick, blue!70!black, -{Stealth[length=2.4mm]}]
+            plot[domain=0:7.5, samples=120, variable=\u]
+            ({2.0*exp(-0.22*\u)*cos(deg(\u))}, {2.0*exp(-0.22*\u)*sin(deg(\u))});
+
+        \fill (2,0) circle (2pt) node[below right=1pt] {$x_0$};
+        \fill (0,0) circle (1.8pt);
+    \end{tikzpicture}
+    \caption{A compact domain $M$ and a smooth vector field $f$ which never points outward. No trajectory can leave $M$, so the solution starting at $x_0$ (blue) is defined for every $t\ge0$.}
+    \label{fig:global_solution}
 \end{figure}
 
+Now that a formal definition of the Cauchy problem has been given, we can illustrate how the concept of flow is linked to it. 
+
 \begin{definition}
-    If $x(t;x_0)$ is the solution of \autoref{eq:cauchy}, the flow of such system is:
+    Let $x(t;x_0)$ be the solution of a Cauchy problem of the type in \autoref{eq:cauchy}, the flow of such a system is:
     \begin{equation}
         \phi^t(x_0)=x(t;x_0)
         \label{eq:flow}
     \end{equation}
 \end{definition}
 
+A simple representation of flows $\phi^t(x)$ in a phase space $M$, for different initial conditions $x_1, x_2, x_3$, is shown in \autoref{fig:flow}.
+
+\begin{figure}[H]
+    \centering
+    \tikzsetnextfilename{flow_cauchy}
+    \begin{tikzpicture}[scale=1.0]
+        % Phase space M
+        \draw[thick, fill=blue!4] (0,0) ellipse (4.6 and 2.8);
+        \node[font=\large] at (-4,2.0) {$M$};
+
+        % Trajectory of x_1
+        \draw[thick, blue!70!black, -{Stealth[length=2.4mm]}]
+            (-3.2,1.4) .. controls (-1.6,2.1) and (0.2,0.5) .. (2.4,1.2);
+        \fill[blue!70!black] (-3.2,1.4) circle (2.2pt) node[left=3pt] {$x_1$};
+        \node[blue!70!black, right=3pt, font=\small] at (2.4,1.2) {$\phi^{t}(x_1)$};
+
+        % Trajectory of x_2
+        \draw[thick, green!50!black, -{Stealth[length=2.4mm]}]
+            (-3.6,0) .. controls (-1.6,0.7) and (0.2,-0.7) .. (2.4,0.1);
+        \fill[green!50!black] (-3.6,0) circle (2.2pt) node[left=3pt] {$x_2$};
+        \node[green!50!black, right=3pt, font=\small] at (2.4,0.1) {$\phi^{t}(x_2)$};
+
+        % Trajectory of x_3
+        \draw[thick, orange!80!black, -{Stealth[length=2.4mm]}]
+            (-3.0,-1.4) .. controls (-1.6,-1.7) and (0.2,-0.9) .. (2.4,-1.4);
+        \fill[orange!80!black] (-3.0,-1.4) circle (2.2pt) node[left=3pt] {$x_3$};
+        \node[orange!80!black, right=3pt, font=\small] at (2.4,-1.4) {$\phi^{t}(x_3)$};
+    \end{tikzpicture}
+    \caption{The flow $\phi^t$ as the solution of the Cauchy problem $\dot{x}=f(x)$, $x(0)=x_i$. Each initial condition $x_i$ generates a trajectory.}
+    \label{fig:flow}
+\end{figure}
+
 \begin{proposition}
-    $\phi^t_{t\in\mathbb{R}}$, as defined in \autoref{eq:flow} satisfies the group property.
+    The flow $\{\phi^t\}_{t\in\mathbb{R}}$, as defined in \autoref{eq:flow}, satisfies the group property.
 \end{proposition}
 
 \begin{proof}
-    The group properties are two:
+    First, recall that the group properties are the following two:
     \begin{equation}
         \phi^0=id_M
         \label{eq:identity}
     \end{equation}
     \begin{equation}
-        \phi^{t+s}=\phi^s\circ \phi^t
+        \phi^{t+s}=\phi^t\circ \phi^s
         \label{eq:composition}
     \end{equation}
 
-    \autoref{eq:identity} is trivial, because by definition $\phi^0(x_0)=x_0\forall\, x_0\in M$.
-
-    The second property is a bit harder. First of all, by definition:
+    Proving the first property is trivial, indeed by definition: 
     \begin{equation}
-        \phi^{t+s}=\phi^t\circ\phi^s\Leftrightarrow \phi^t(\phi^s(x_0))=\phi^{t+s}(x_0)\forall x_0
-        \label{eq:proof}
+        \phi^0(x_0)=x(0, x_0)=x_0 \implies \phi^0=id_M,\quad \forall x_0 \in M    
     \end{equation}
-    We define $y_1(t)=\phi^t(\phi^s(x_0))$ and $y_2(t)=\phi^{t+s}(x_0)$. We'll prove that $y_1(t)$ and $y_2(t)$ are both solutions of the following IVP:
+
+    The second property is a bit harder to prove. First of all we can notice that proving that $\phi^{t+s}=\phi^t\circ\phi^s$ is equivalent to proving that $\phi^t(\phi^s(x_0))=\phi^{t+s}(x_0)$. Thus, if we manage to prove that both $y_1(t)=\phi^t(\phi^s(x_0))$ and $y_2(t)=\phi^{t+s}(x_0)$ are solutions to the same Cauchy problem, then, since the solution to the Cauchy problem is unique (Cauchy-Lipschitz theorem), $y_1(t)=y_2(t)$ and, therefore, the second property would be proved.
+    Let the Cauchy problem be the following:
     \begin{equation}
         \begin{cases}
-            \dot{y}(t)=f(y(t)) \\ y(0)=\phi^s(x_0) \forall s\in\mathbb{R},\ x_0\in M
+            \dot{y}(t)=f(y(t)) \\ y(0)=\phi^s(x_0)    
         \end{cases}
     \end{equation}
-    Because of Cauchy's theorem of uniqueness, if both solve the IVP, they must be equal, thus the proposition will be proved because of \autoref{eq:proof}. 
-
-    The initial condition is true by definition:
-    \begin{equation*}
-        \begin{matrix}
-        y_1(0)=\phi^{0}(\phi^s(x_0))=\phi^s(x_0) \cr \cr y_2(0)=\phi^{0+s}(x_0)=\phi^{s}(x_0) \cr
-        \end{matrix} \Leftrightarrow y_1(0)=y_2(0)=\phi^s(x_0)\forall s\in \mathbb{R}
-    \end{equation*}
-
-    As for the other condition, for $y_1$ it's true by definition, first by the definition of $y_1$ itself, then by the definition of $\phi^t(x_0)$:
+    defined $\forall s\in\mathbb{R},\ x_0\in M$. The initial condition is true by definition:
+    \begin{gather*}
+        y_1(0)=\phi^{0}(\phi^s(x_0))=\phi^s(x_0), \quad 
+        y_2(0)=\phi^{0+s}(x_0)=\phi^{s}(x_0) \\ 
+        \implies y_1(0)=y_2(0)=\phi^s(x_0), \quad \forall s \in \mathbb{R}
+    \end{gather*}
+    While for the other condition: 
         \begin{equation*}
         \begin{aligned}
-        \frac{dy_1}{dt}(t)=\frac{d\phi^t}{dt}(\phi^s(x_0))=\frac{dx(t;\,\phi_s(x_0))}{dt}= \\
-        f(x(t;\,\phi^s(x_0)))=f(\phi^t(\phi^s(x_0)))=f(y_1(t))
+        \frac{dy_1(t)}{dt}=\frac{d\phi^t(\phi^s(x_0))}{dt}=\frac{dx(t;\,\phi^s(x_0))}{dt}= \\
+        =f(x(t;\,\phi^s(x_0)))=f(\phi^t(\phi^s(x_0)))=f(y_1(t))
         \end{aligned}
         \end{equation*}
+    Where we have used the following definitions: $\phi^t(x_0)=x(t,x_0)$ and $\dot{x}=f(x)$. Notice that $x$ is the solution of the IVP over which the flow is defined, while $f$ is the vector field defining the ODE $\dot{x}=f(x)$.
 
-    
-    where x is the solution of the IVP over which the flow is defined, while f() for which $\dot{x}=f(x)$ is true.
-
-    In the same way, by employing the definitions of $y_2$ and flow, aided by the chain rule, we may find that the temporal derivative of $y_2$ is equal to $f(y_2)$, where f() is the same as the one for which that is true for $y_1$:
+    In the same way, by employing the definitions of $y_2$ and flow, aided by the chain rule, we may find that the temporal derivative of $y_2$ is equal to $f(y_2)$:
         \begin{equation*}
         \begin{aligned}
-        \frac{dy_2}{dt}(t)=\frac{d\phi^{t+s}}{dt}(x_0)=\frac{dx(t+s;\,x_0)}{d(t+s)}\frac{d(t+s)}{dt}= \\
-        f(x(t+s;\,x_0))=f(\phi^{t+s}(x_0))=f(y_2(t))
+        \frac{dy_2(t)}{dt}=\frac{d\phi^{t+s}(x_0)}{dt}=\frac{dx(t+s;\,x_0)}{d(t+s)}\frac{d(t+s)}{dt}= \\
+        =f(x(t+s;\,x_0))=f(\phi^{t+s}(x_0))=f(y_2(t))
         \end{aligned}
         \end{equation*}
     
-    So, $y_1$ and $y_2$ both solve the aforementioned IVP for every t, thus we proved the proposition.
-
+    In the end, both $y_1$ and $y_2$ solve the aforementioned IVP $\forall t \in \mathbb{R}$, thus we proved the proposition.
 
 \end{proof}
-Let's now look a bit into the concept of flow. The flow behaves in such a way(this is why it's called a flow!) in which it never intercepts. It looks, if drawn in a stylized way, as a series of lines that never intercept, because of the uniqueness of the solution of the Cauchy problem, as shown in \autoref{fig:flow}.
 
-\begin{figure}[ht]
+Let's now look a bit into the concept of flow. If drawn in a stylized way, it looks as a series of lines that never intercept, as shown in \autoref{fig:flow}. Actually, there is a mathematical reason for this.
+
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.3\textwidth]{img/cap1/intersection.png}
-    \caption{Representation of the hypothesis used to prove \autoref{prop:intersection}.}
+    \tikzsetnextfilename{flow_intersection}
+    \begin{tikzpicture}[scale=1.0]
+        % Phase space M
+        \draw[thick, fill=blue!4] (0,0) ellipse (4.6 and 2.8);
+        \node[font=\large] at (-4,2.0) {$M$};
+
+        % Trajectory of x_1 (top left -> bottom right), smooth through xbar = (0.4,0)
+        \draw[thick, blue!70!black, -{Stealth[length=2.4mm]}]
+            (-3.4,1.2) .. controls (-2.0,1.6) and (-0.9,0.7) .. (0.4,0)
+                       .. controls (1.7,-0.7) and (2.3,-0.95) .. (2.9,-1.0);
+
+        % Trajectory of x_2 (bottom left -> top right), mirror image of the first
+        \draw[thick, green!50!black, -{Stealth[length=2.4mm]}]
+            (-3.4,-1.2) .. controls (-2.0,-1.6) and (-0.9,-0.7) .. (0.4,0)
+                        .. controls (1.7,0.7) and (2.3,0.95) .. (2.9,1.0);
+
+        % Initial conditions
+        \fill[blue!70!black]  (-3.4,1.2)  circle (2.2pt) node[left=3pt] {$x_1$};
+        \fill[green!50!black] (-3.4,-1.2) circle (2.2pt) node[left=3pt] {$x_2$};
+
+        % Intersection point
+        \fill[red!70!black] (0.4,0) circle (2.6pt)
+            node[above=5pt, red!70!black] {$\bar{x}$};
+
+        % Labels of the flows, at the end of each trajectory
+        \node[blue!70!black,  right=3pt, font=\small] at (2.9,-1.0) {$\phi^{t_1}(x_1)$};
+        \node[green!50!black, right=3pt, font=\small] at (2.9,1.0)  {$\phi^{t_2}(x_2)$};
+    \end{tikzpicture}
+    \caption{Two trajectories $\phi^{t_1}(x_1)$ and $\phi^{t_2}(x_2)$ starting from different initial conditions and meeting at a point $\bar{x}=\phi^{t_1}(x_1)=\phi^{t_2}(x_2)$. This is the situation assumed by contradiction in the proof: by uniqueness of the Cauchy problem it cannot occur.}
     \label{fig:intersection}
 \end{figure}
 
 \begin{proposition}
-    We define two flows $\phi^{t_1}(x_1)$ and $\phi^{t_2}(x_2)$. If $t_1\geq t_2$ and $x_1\neq x_2$, they shall never intercept. 
+     Given a certain IVP whose solution depends on the initial condition $\phi^t(x_0)$, two solutions $\phi^t(x_1), \phi^t(x_2)$ such that $x_1 \neq x_2$, cannot intercept. 
     \label{prop:intersection}
 \end{proposition}
+
 \begin{proof}
-    RAA\footnote{Reductio ad absurdum. I will use this to signal that I am proving by contradiction.} Assume that we have two trajectories that are completely distinct apart from one singular interception. Let's call the singular interception $\bar{x}$. The following is true by definition:
-    \begin{equation*}
-        \bar{x}=\phi^{t_1}(x_1)=\phi^{t_2}(x_2)
-    \end{equation*}
-    But then, by definition of flow:
-    \begin{equation*}
-        \phi^{-t_2}(\bar{x})=\phi^{-t_2}(\phi^{t_2}(\bar{x}))=x_2
-    \end{equation*}
-    but at the same time:
-    \begin{equation*}
-        \phi^{-t_2}(\bar{x})=\phi^{-t_2}(\phi^{t_1}(x_1))=\phi^{t_1-t_2}(x_1)
-    \end{equation*}
-    The hypothesis here that the interception is just one. Starting from said hypothesis, we found another interception, namely $x_2$. This would mean, because of the uniqueness of the solution of the Cauchy problem, that the trajectories are exactly the same: but that is impossible, because we assumed that they were distinct apart from one singular point.
+    RAA\footnote{Reductio ad absurdum. We will use this to signal that we are proving by contradiction.} Assume that the trajectories $\phi^{t}(x_1), \phi^{t}(x_2)$ are completely distinct except for a point $\bar{x}$ in which they intercept. Thus, for some $t_1, t_2 \in \mathbb{R}$, the following must be true:
+    \begin{equation}
+        \phi^{t_1}(x_1)=\phi^{t_2}(x_2)=\bar{x}
+        \label{eq:intercept}
+    \end{equation}
+    
+    There are three possible cases:
+    \begin{itemize}
+        \item[$\circ$] they intercept at times $t_1=t_2$, then applying $\phi^{-t_1}$ to \autoref{eq:intercept} we get: $x_1=x_2$, which is absurd since we assumed that $x_1 \neq x_2$; 
+        \item[$\circ$] they intercept at times $t_1 > t_2$, then applying $\phi^{-t_2}$ to \autoref{eq:intercept} we get: $\phi^{t_1-t_2}(x_1)=x_2$, which is absurd since we assumed that the solutions $\phi^t(x_1), \phi^t(x_2)$ are distinct except for one point $\bar{x}$;
+        \item[$\circ$] they intercept at times $t_1 < t_2$,
+        then applying $\phi^{-t_1}$ to \autoref{eq:intercept} we get: $x_1=\phi^{t_2-t_1}(x_2)$, which is absurd since we assumed that the solutions $\phi^t(x_1), \phi^t(x_2)$ are distinct except for one point $\bar{x}$; 
+    \end{itemize}
+    
 \end{proof}
-
-Now: keep in mind that a global solution is not hard to imagine.
-
-\begin{example}[of global solution ascertained by visual inspection]
-    Suppose M is a two-dimensional domain and suppose you know that at the boundary the vector field f always points inside. And suppose you know that this vector field is smooth and defined inside all the domain. Then you are assured that the solution is global. This because the vector field cannot "escape" the domain, and it covers all of it. 
-\end{example}
 
 Usually you can find a global solution by iteratively move inside small intervals. 
 
