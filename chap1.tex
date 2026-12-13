@@ -41,20 +41,20 @@
                 node[\ppos=2pt, blue!70!black] {$\plab$};
         }
     \end{tikzpicture}
-    \caption{Flow $\phi^t(x)$ of an autonomous ODE $\dot{x}=f(x)$ on $M$. The trajectory starting at $x_0$ is, at every instant, tangent to the vector field $f$}
+    \caption{Flow $\phi^t(x)$ of an autonomous ODE $\dot{x}=f(x)$ on $M$. The trajectory starting at $x_0$ is, at every instant, tangent to the vector field $f$.}
     \label{fig:aut_ode}
 \end{figure}
 
-The most obvious example of a dynamical system is given by an Ordinary Differential Equation (which from now on will simply be indicated as ODE) which takes the form of:
+The most obvious example of a dynamical system is given by an autonomous Ordinary Differential Equation (which from now on will simply be indicated as ODE) which takes the form:
 
 \begin{equation*}
     \dot{x}=f(x)
 \end{equation*}
 
-where $f$ is a function of the kind: $f:M\rightarrow\mathbb{R}^d$ and $M$ is a subset of $R^d$, $M\subseteq\mathbb{R}^d$. 
+where $f$ is a function: $f:M\rightarrow\mathbb{R}^d$ and $M$ is a subset of $\mathbb{R}^d$, $M\subseteq\mathbb{R}^d$. 
 
 Thus, what we are looking at is a curve $x(t)$ whose first time derivative $f(x)$ is a function of position, but not of time, as shown in \autoref{fig:aut_ode}. 
-The aforementioned problem ($\dot{x}=f(x)$) has, potentially, infinitly many solutions. What really interests us are Cauchy problems, more commonly known as IVPs, Initial Value Problems\footnote{This is true for the whole world, apart from Italy and France, which only call those Cauchy problems. The latter has obvious reasons to do so. Italy, on the other hand, hasn't got so many.}.
+The aforementioned problem ($\dot{x}=f(x)$) has, potentially, infinitely many solutions. What really interests us are Cauchy problems, more commonly known as IVPs, Initial Value Problems\footnote{This is true for the whole world, apart from Italy and France, which only call those Cauchy problems. The latter has obvious reasons to do so. Italy, on the other hand, hasn't got so many.}.
 
 \begin{definition}[Cauchy problem]
     A Cauchy problem is given by the following system:
@@ -67,7 +67,7 @@ The aforementioned problem ($\dot{x}=f(x)$) has, potentially, infinitly many sol
     \end{equation}
 \end{definition}
 
-The Cauchy-Lipschitz theorem tells us that if the function $f$ is Lipschitz continuous, which we assume, the solution exists, and it's unique\footnote{Actually, there is a second condition to the Cauchy-Lipschitz theorem, which states that the function $f$ must be continuous with respect to time, but this condition can be ignored in this context since we are considering autonomous ODEs}. 
+The Cauchy--Lipschitz theorem tells us that, if $f$ is locally Lipschitz continuous (which we assume), then for every $x_0\in M$ the Cauchy problem has a unique solution, defined on an interval containing $t=0$\footnote{Actually, there is a second condition to the Cauchy-Lipschitz theorem, which states that the function $f$ must be continuous with respect to time, but this condition can be ignored in this context since we are considering autonomous ODEs.}.
 
 \begin{recall}{Lipschitz continuous functions}
     Given two metric spaces $(X, d_X), (Y, d_Y)$, where $d_X$ denotes a metric on the space $X$ and $d_Y$ denotes a metric on the space $Y$, a function $f:X\rightarrow Y$ is Lipschitz continuous if there exists a constant $K\geq0$, $K \in \mathbb{R}$ such that
@@ -78,17 +78,17 @@ The Cauchy-Lipschitz theorem tells us that if the function $f$ is Lipschitz cont
 \end{recall}
 
 \begin{example}[Harmonic oscillator]
-    The one dimensional harmonic oscillator, shown in \autoref{fig:harmonic_oscillator}, is a physical system in which a mass is attracted to the origin by a force $F$ which is proportional to the displacement $x$, $F=-kx$. The corresponding Cauchy problem is the following:
+    The one dimensional harmonic oscillator, shown in \autoref{fig:harmonic_oscillator}, is a physical system in which a mass is attracted to the origin by a force $F$ which is proportional to the displacement $x$, $F=-kx$. If we set $w^2=k/m$, then the corresponding Cauchy problem is the following:
 
     \begin{equation}
         \begin{cases}
         \ddot{x}=-w^2x \\
-        \dot{x(0)}=v_0 \\
+        \dot{x}(0)=v_0 \\
         x(0)=x_0
         \end{cases}
     \end{equation}
-
-    At first glance, it may look like it does not fit the definition of a Cauchy problem, since it is a second order time derivative instead of a first one. Turns out, all high order ODEs may be reduced to a first order one. The trick is to rename the first order derivative, in this case:
+    
+    At first glance, it may look like it does not fit the definition of a Cauchy problem, since it is a second order time derivative instead of a first one. Turns out, all higher-order ODE can be reduced to a first-order system. The trick is to rename the first derivative, in this case:
 
     \begin{equation*}
         \begin{cases}
@@ -157,7 +157,7 @@ The Cauchy-Lipschitz theorem tells us that if the function $f$ is Lipschitz cont
 
 \end{example}
 
-Other than uniqueness and existence of the solution to the Cauchy problem, we will also assume that all solutions are global, i.e. defined $\forall t\in\mathbb{R}$, which is a much more restrictive condition. While finding a problem for which uniqueness and existence are not true is quite hard, the same is not true for a Cauchy problem without a global solution. The following example illustrates this.
+In addition to uniqueness and existence of the solution to the Cauchy problem, we will also assume that all solutions are global, i.e., defined $\forall t\in\mathbb{R}$, which is a much more restrictive condition. Under our assumptions local existence and uniqueness are guaranteed, but global existence is not. The following example illustrates this.
 
 \begin{example}[Non-global solution to a Cauchy problem]
     Let's analyze the following Cauchy problem:
@@ -173,7 +173,7 @@ Other than uniqueness and existence of the solution to the Cauchy problem, we wi
     Solving it is quite easy if we abuse math a bit:
 
     \begin{gather*}
-        \frac{dx}{dt}=x^2 \Leftrightarrow \frac{dx}{x^2}=dt\Leftrightarrow\int_{x_0}^x\frac{d\xi}{\xi^2}=\int_0^td\tau\Leftrightarrow\left[-\frac{1}{\xi}\right]^x_1=t \\
+        \frac{dx}{dt}=x^2 \Leftrightarrow \frac{dx}{x^2}=dt\Leftrightarrow\int_{x_0}^x\frac{d\xi}{\xi^2}=\int_1^td\tau\Leftrightarrow\left[-\frac{1}{\xi}\right]^x_1=t \\
         \Leftrightarrow 1-\frac{1}{x}=t\Leftrightarrow x=\frac{1}{1-t}
     \end{gather*}
 
@@ -245,7 +245,7 @@ Global existence is not automatic, but it holds in many applications. The mechan
 Now that a formal definition of the Cauchy problem has been given, we can illustrate how the concept of flow is linked to it. 
 
 \begin{definition}
-    Let $x(t;x_0)$ be the solution of a Cauchy problem of the type in \autoref{eq:cauchy}, the flow of such a system is:
+    Let $x(t,x_0)$ be the solution of a Cauchy problem of the type in \autoref{eq:cauchy}, the flow of such a system is:
     \begin{equation}
         \phi^t(x_0)=x(t;x_0)
         \label{eq:flow}
@@ -338,7 +338,7 @@ A simple representation of flows $\phi^t(x)$ in a phase space $M$, for different
 
 \end{proof}
 
-Let's now look a bit into the concept of flow. If drawn in a stylized way, it looks as a series of lines that never intercept, as shown in \autoref{fig:flow}. Actually, there is a mathematical reason for this.
+Let's now look a bit into the concept of flow. If drawn in a stylized way, its trajectories look like a family of lines that never intersect, as shown in \autoref{fig:flow}. Actually, there is a mathematical reason for this.
 
 \begin{figure}[H]
     \centering
@@ -375,149 +375,162 @@ Let's now look a bit into the concept of flow. If drawn in a stylized way, it lo
 \end{figure}
 
 \begin{proposition}
-     Given a certain IVP whose solution depends on the initial condition $\phi^t(x_0)$, two solutions $\phi^t(x_1), \phi^t(x_2)$ such that $x_1 \neq x_2$, cannot intercept. 
-    \label{prop:intersection}
+    For a given IVP, whose solutions $\phi^t(x_0)$ depends on the inital condition, two trajectories $\{\phi^t(x_1)\}_{t\in\mathbb{R}}$ and $\{\phi^t(x_2)\}_{t\in\mathbb{R}}$ are either disjoint or coincide  $\forall x_1,x_2\in M$. In particular, two distinct trajectories never intersect.
 \end{proposition}
 
 \begin{proof}
-    RAA\footnote{Reductio ad absurdum. We will use this to signal that we are proving by contradiction.} Assume that the trajectories $\phi^{t}(x_1), \phi^{t}(x_2)$ are completely distinct except for a point $\bar{x}$ in which they intercept. Thus, for some $t_1, t_2 \in \mathbb{R}$, the following must be true:
+    RAA\footnote{Reductio ad absurdum. We will use this to signal that we are proving by contradiction.} Suppose that the trajectories $\{\phi^t(x_1)\}_{t\in\mathbb{R}}$ and $\{\phi^t(x_2)\}_{t\in\mathbb{R}}$ intersect in a point $\bar x$, i.e.:
     \begin{equation}
-        \phi^{t_1}(x_1)=\phi^{t_2}(x_2)=\bar{x}
-        \label{eq:intercept}
+        \phi^{t_1}(x_1)=\phi^{t_2}(x_2)=\bar x, \qquad t_1,t_2\in\mathbb{R}
+        \label{eq:intersect}
     \end{equation}
-    
-    There are three possible cases:
-    \begin{itemize}
-        \item[$\circ$] they intercept at times $t_1=t_2$, then applying $\phi^{-t_1}$ to \autoref{eq:intercept} we get: $x_1=x_2$, which is absurd since we assumed that $x_1 \neq x_2$; 
-        \item[$\circ$] they intercept at times $t_1 > t_2$, then applying $\phi^{-t_2}$ to \autoref{eq:intercept} we get: $\phi^{t_1-t_2}(x_1)=x_2$, which is absurd since we assumed that the solutions $\phi^t(x_1), \phi^t(x_2)$ are distinct except for one point $\bar{x}$;
-        \item[$\circ$] they intercept at times $t_1 < t_2$,
-        then applying $\phi^{-t_1}$ to \autoref{eq:intercept} we get: $x_1=\phi^{t_2-t_1}(x_2)$, which is absurd since we assumed that the solutions $\phi^t(x_1), \phi^t(x_2)$ are distinct except for one point $\bar{x}$; 
-    \end{itemize}
-    
+    If we apply $\phi^{-t_2}$ to both members of \autoref{eq:intersect} and the group property we get $x_2=\phi^{t_1-t_2}(x_1)$. Hence $\phi^{s}(x_2)=\phi^{s+t_1-t_2}(x_1)$ for every $s$, so the first trajectory contains the second, which is absurd.
 \end{proof}
 
-Usually you can find a global solution by iteratively move inside small intervals. 
-
-Now, for a little result that is more of a curiosity than anything else.
+Before moving to non-autonomous ODEs, there is a last proposition to prove.
 
 \begin{proposition}
-    If $\phi^t$, a continuous DS on $M\subseteq\mathbb{R}^d$, is smooth enough\footnote{Meaning $C^1$ Lipschitz, in this case.}, then it is the flow of this ODE:
-\begin{equation*}
-    \dot{x}=\left.\frac{\partial \phi^t}{\partial t}\right|_{t=0}
-\end{equation*} 
+    Let $\{\phi^t\}_{t\in\mathbb{R}}$ be a dynamical system on $M\subseteq\mathbb{R}^d$ such that $(t,x)\mapsto\phi^t(x)$ is $C^2$. If the vector field is defined in such a way:
+    \begin{equation*}
+        f(x):=\left.\frac{\partial\phi^h(x)}{\partial h}\right|_{h=0}.
+    \end{equation*}
+    then $\phi^t$ is the flow of $\dot{x}=f(x)$.
 \end{proposition}
 \begin{proof}
-    As it is a continuous DS, it has to satisfy the semi-group property. 
-    
-    Keeping this in mind, to verify the proposition we need to define the function
+    Fix $x_0\in M$ and set $x(t):=\phi^t(x_0)$, so that $x(0)=\phi^0(x_0)=x_0$.
+    By the group property, for every $t,h\in\mathbb{R}$,
     \begin{equation*}
-        x(t,\,x_0):t\rightarrow\phi^{t}(x_0)
+        x(t+h)=\phi^{t+h}(x_0)=\phi^{h}(\phi^{t}(x_0))=\phi^{h}(x(t)).
     \end{equation*}
-    for all $x_0\in M$, then verify that it satisfies the ODE, given the initial condition:
+    Differentiating with respect to $h$ at $h=0$, the left-hand side gives $\dot{x}(t)$, and the right-hand side gives $f(x(t))$:
     \begin{equation*}
-        x(0,\,x_0)=x_0
+        \dot{x}(t)=\left.\frac{\partial\phi^{h}(x(t))}{\partial h}\right|_{h=0}=f(x(t)).
     \end{equation*}
-    The initial condition is true by definition, because $x(0, x_0)=\phi^0(x_0)=x_0$.
-
-    Then, we must verify that it does indeed solve the ODE. By definition:
-    \begin{equation*}
-        \dot{x}(t, x_0)=\frac{\partial \phi^t(x_0)}{\partial t}
-    \end{equation*}
-    then, by employing the chain rule\footnote{
-            Not immediately obvious:
-            \begin{equation*}
-                \frac{\partial \phi^{t+s}(x_0)}{\partial s}=\frac{\partial \phi^{t+s}(x_0)}{\partial(t+s)}\frac{\partial (t+s)}{\partial s}=\frac{\partial \phi^{t+s}(x_0)}{\partial(t+s)}
-            \end{equation*}
-            Now, if we evaluate that at $s=0$:
-            \begin{equation*}
-                \left.\frac{\partial \phi^{t+s}(x_0)}{\partial s}\right|_{s=0}=\left.\frac{\partial \phi^{t+s}(x_0)}{\partial(t+s)}\right|_{s=0}=\frac{\partial \phi^t(x_0)}{\partial t}
-            \end{equation*}
-        }:
-    \begin{align*}
-        \frac{\partial \phi^t(x_0)}{\partial t}=
-        \left.\frac{\partial \phi^{t+s}(x_0)}{\partial s}\right|_{s=0}=\left.\frac{\partial}{\partial s}\phi^{s}(\phi^t(x_0))\right|_{s=0}= \\
-        \left.\frac{\partial\phi^{s}}{\partial s}(\phi^t(x_0))\right|_{s=0}=\left.\frac{\partial\phi^{s}}{\partial s}(x(t,x_0))\right|_{s=0}            
-    \end{align*}
-    Then, straightforwardly:
-    \begin{equation*}
-        \dot{x}(t, x_0)=\left.\frac{\partial\phi^{s}}{\partial s}(x(t,x_0))\right|_{s=0}=\left.\frac{\partial\phi^{t}}{\partial t}(x(t,x_0))\right|_{t=0}
-    \end{equation*}
-    As ugly as that may be, it is true, since s is just a name: we can change s to t without second thoughts because it is a partial derivative, which fixes $x(t, x_0)$ in place, thus avoiding uncomfortable situations with the temporal dependency of the position.
+    So $x(t)$ solves the Cauchy problem $\dot{x}=f(x)$, $x(0)=x_0$. Since $f\in C^1$ is Lipschitz, the solution is unique, hence $\phi^t(x_0)$ is exactly the flow of the ODE.
 \end{proof}
 
 \section{Non-autonomous ODEs}
-\begin{definition}
-    A non-autonomous ODE is a differential equation of the form:
-    \begin{equation*}
-        \dot{x}=f(x,\,t)
-    \end{equation*}
-\end{definition}
-This kind of problem brings with itself some problems, mainly that you cannot use the theory of dynamical systems. Let's see why.
+
+A non-autonomous ODE is a differential equation of the form: $\dot{x}=f(x,\,t)$. Unlike autonomous ones the vector field $f$ is time-dependent, this brings some difficulties, mainly the fact that we cannot use the theory of dynamical systems to treat those cases. Let's see why with a basic example.
+
 \begin{example}
+
     \begin{figure}[ht]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
+        \tikzsetnextfilename{nonaut_field}
         \begin{tikzpicture}
-        \begin{axis}
-        % Plot left branch (x < 1)
-        \addplot [domain=0:2.99, samples=100, blue, thick] {0};
-
-        % Plot right branch (x > 1)
-        \addplot [domain=3.01:7, samples=100, blue, thick] {x-3};
-
-        \end{axis}
+            \begin{axis}[
+                axis lines=middle,
+                xlabel={$t$}, ylabel={$f(x,t)$},
+                xmin=-0.5, xmax=6.5,
+                ymin=-0.4, ymax=1.6,
+                xtick={3}, ytick={1},
+                width=\textwidth, height=0.75\textwidth,
+            ]
+                % f = 0 for t < 3
+                \addplot[domain=0:3, samples=2, blue!70!black, thick] {0};
+                % f = 1 for t >= 3
+                \addplot[domain=3:6, samples=2, blue!70!black, thick] {1};
+                % open point at (3,0), filled point at (3,1)
+                \addplot[only marks, mark=*, mark size=2pt,
+                         mark options={fill=white, draw=blue!70!black}]
+                    coordinates {(3,0)};
+                \addplot[only marks, mark=*, mark size=2pt, blue!70!black]
+                    coordinates {(3,1)};
+            \end{axis}
         \end{tikzpicture}
-        \caption{Plot of f(x, t) for the example.}
+        \caption{The field $f(x,t)$.}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \tikzsetnextfilename{nonaut_solution}
+        \begin{tikzpicture}
+            \begin{axis}[
+                axis lines=middle,
+                xlabel={$t$}, ylabel={$x$},
+                xmin=-0.5, xmax=6.5,
+                ymin=-0.4, ymax=3.6,
+                xtick={3}, ytick={0},
+                width=\textwidth, height=0.75\textwidth,
+            ]
+                % x = 0 for t < 3
+                \addplot[domain=0:3, samples=2, blue!70!black, thick] {0};
+                % x = t - 3 for t >= 3
+                \addplot[domain=3:6, samples=2, blue!70!black, thick] {x-3};
+                % initial condition x(0) = 0
+                \addplot[only marks, mark=*, mark size=2pt, black]
+                    coordinates {(0,0)};
+            \end{axis}
+        \end{tikzpicture}
+        \caption{The solution with $x(0)=0$.}
+    \end{subfigure}
+    \caption{A non-autonomous ODE $\dot{x}=f(x,t)$ with $f=0$ for $t<3$ and $f=1$ for $t\ge3$. The solution is determined by the initial condition $x(0)=0$.}
+    \label{fig:non-aut-ode}
     \end{figure}
-    
-    Let's say that:
-    \begin{equation*}
-        f(x,\,t)=\begin{cases}
-            0 \qquad 0<x<3 \\
-            x-3 \qquad 3<x
-        \end{cases}
-    \end{equation*}
 
-    Calling the flow $\phi^t(x_0)=x(t,\,x_0)$, we could easily see that the semi-group property is not satisfied. Say that you apply $\phi^2$ twice:
-    \begin{equation*}
-        \phi^2(x_0)=x_0 \Leftrightarrow \phi^2(\phi^2(x_0))=\phi^2(x_0)=x_0
-    \end{equation*}
-    quite trivially:
-    \begin{equation*}
-    \phi^4(x_0)=x_0+1 \Leftrightarrow \phi^4\neq\phi^2(\phi^2(x_0))
-    \end{equation*}
-\end{example}
+    Let's analyze the following IVP:
 
-This renders absolutely impossible to use DS theory, at first glance. How do you go around it? 
-
-
-The first way one could think of is to notice that the IVP's initial condition is really not that much of a constraint. Let's see why this is not true.
-\begin{proposition}
-    We define an IVP as follows:
     \begin{equation*}
         \begin{cases}
-            \dot{x}=f(x) \\
-            x(t_0\neq0)=x_0
+            \dot{x}=f(t) \\
+            x(0)=x_0 
         \end{cases}
     \end{equation*}
-    we define $\phi^{t_0, t}(x_0)=x(t, x_0, t_0)$. In this case, you lose the semi-group property, i.e. $\phi^{t, s}\circ \phi^{t_0, t}=\phi^{t_0,s}$.
-\end{proposition}
-\begin{proof}
-    Homework.
-\end{proof}
+    with the vector field defined as follows:
+    \begin{equation*}
+        f(t)=\begin{cases}
+            0 \qquad 0<t<3 \\
+            1 \qquad t \ge 3
+        \end{cases}
+    \end{equation*}
+    The solution to this IVP is very easy to find:
+    \begin{equation}
+        x(t, x_0)=\phi^t(x_0)=\begin{cases}
+            x_0 \qquad 0<t<3 \\
+            x_0+t-3 \qquad t \ge 3 
+        \end{cases}
+    \end{equation}
 
-There is a correct workaround, and it is the following.
+    At this point we can verify that the flow $\phi^t(x_0)$ does not satisfy the semi-group property. Say that we apply $\phi^2$ twice to the point $x_0=0$:
+    \begin{equation*}
+        \phi^2(\phi^2(x_0))=\phi^2(x_0)=x_0=0
+    \end{equation*}
+    while if we apply $\phi^4$ once to the point $x_0=0$:
+    \begin{equation*}
+    \phi^4(x_0)=x_0+4-3=1 
+    \end{equation*}
+    Thus, we can conclude that $\phi^2 \circ \phi^2 \neq \phi^{2+2}$, therefore the second group property is violated.
+\end{example}
 
-\begin{proposition}
-    Suppose you have the following IVP, where $x\in M\subseteq\mathbb{R}^d$:
+At first glance, this makes it absolutely impossible to use DS theory to non-autonomous ODEs. How do we go around it? There is a clever workaround, and it is the following.
+
+% The first way one could think of is to notice that the IVP's initial condition is really not that much of a constraint. Let's see why this is not true.
+
+% \begin{proposition}
+%     We define an IVP as follows:
+%     \begin{equation*}
+%         \begin{cases}
+%             \dot{x}=f(x) \\
+%             x(t_0\neq0)=x_0
+%         \end{cases}
+%     \end{equation*}
+%     we define $\phi^{t_0, t}(x_0)=x(t, x_0, t_0)$. In this case, you lose the semi-group property, i.e. $\phi^{t, s}\circ \phi^{t_0, t}=\phi^{t_0,s}$.
+% \end{proposition}
+% \begin{proof}
+%     Homework.
+% \end{proof}
+
+Suppose we have the following IVP, built on a non-autonomous ODE:
 \begin{equation*}
     \begin{cases}
         \dot{x}=f(x, t) \\
         x(0)=x_0
     \end{cases}
 \end{equation*}
-Which is built on a non-autonomous ODE. We set $y=(x, t) \in M\times\mathbb{R}\subseteq\mathbb{R}^{d+1}$ and $F(y)=F(x, t)= (f(x, t), 1)$.
+where $x\in M\subseteq\mathbb{R}^d$. We can define a new variable $y=(x, t) \in M\times\mathbb{R}\subseteq\mathbb{R}^{d+1}$ and a new vector field $F(y)=F(x, t)= (f(x, t), 1)$ to write a different IVP:
 
-Then, we consider the IVP:
 \begin{equation*}
     \begin{cases}
        \dot{y}=F(y)\\
@@ -525,34 +538,31 @@ Then, we consider the IVP:
     \end{cases}
     \label{eq:y_ode}
 \end{equation*}
-Where the dot is the derivative with respect to the newly defined "time" s,  for which the following is true:
+
+where the dot is the derivative with respect to the newly defined "time" variable $s$,  for which the following is true:
+
 \begin{align*}
-    \begin{bmatrix}
+    \begin{cases}
+        \begin{bmatrix}
         \frac{dx}{ds}(s) \\ \frac{dt}{ds}(s)
-    \end{bmatrix}&=\begin{bmatrix}
+        \end{bmatrix}&=\begin{bmatrix}
         f(x(s), t(s)) \\ 1
-    \end{bmatrix} \\
-   \begin{bmatrix}
-    x(0) \\ t(0)
-   \end{bmatrix}&=\begin{bmatrix}
-    x_0 \\ 0
-   \end{bmatrix}
+        \end{bmatrix} \\ \\
+        \begin{bmatrix}
+        x(0) \\ t(0)
+        \end{bmatrix}&=\begin{bmatrix}
+        x_0 \\ 0
+        \end{bmatrix}
+    \end{cases}
 \end{align*}
 
-Then this is an autonomous ODE, with respect to t. 
-\end{proposition}
-\begin{proof}
-First things first, we can actually see how s behaves in respect to t from the bottom members of the matrices of its definition:
+Then, it is not hard to show that the two IVPs are equivalent, but while the first one involves a time-dependent vector field $f(x,t)$, the second one $F(y)$ does not. We can actually prove it by noticing how $s$ behaves with respect to $t$. If we look at the bottom members of the matrices of its definition, we can conclude that:
     \begin{equation*}
     \frac{dt}{ds}(s)=1, t(0)=0 \Leftrightarrow t(s)=s
     \end{equation*}
-so s and t are actually the same. So, by looking at the top members, you find the previous problem with respect to t.
-\end{proof}
-\begin{observation}
-    What we are doing is the classic physics trick to consider time as a dimension as the other ones.
-\end{observation}
-
-So, basically, if you have a non-autonomous ODE you can make it an autonomous one.
+so $s$ and $t$ are actually the same variable.
+Notice that what we are doing here is nothing more than the classic physics trick to consider time as a dimension as the other ones. 
+In the end, if we have to deal with a non-autonomous ODE we can just turn it into an autonomous one and then exploit all the tools provided by DS theory.
 
 \section{Fixed and periodic points}
 \begin{definition}
@@ -596,7 +606,7 @@ So, basically, if you have a non-autonomous ODE you can make it an autonomous on
     \begin{equation*}
         T:M\subseteq\mathbb{R}\rightarrow M
     \end{equation*}    
-    We want to find the fixed points. By definition, what you are trying to find is the points for which $x=T(x)$. Graphically, this means that by plotting $T(x)$ and then the bisectrix of the first and the third plane, and then finding their interceptions, you obtain the fixed points, as shown in \autoref{fig:g_f_p}.
+    We want to find the fixed points. By definition, what you are trying to find is the points for which $x=T(x)$. Graphically, this means that by plotting $T(x)$ and then the bisectrix of the first and the third plane, and then finding their intersections, you obtain the fixed points, as shown in \autoref{fig:g_f_p}.
 \end{example}
 \begin{figure}[ht]
     \centering
