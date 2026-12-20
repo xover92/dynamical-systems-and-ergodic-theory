@@ -673,6 +673,8 @@ We proved both the theorem and the corollary in a discrete time setting, which m
     HW
 \end{proof}
 
+\clearpage
+
 \section{Ergodicity}
 
 Ergodicity gives the name to this chapter, and it is a fairly recent concept: it was formalized by Boltzmann in 1877 and then kind of brought back to light by Birkoff and Von Neumann (independently) in 1931. In this section, we start to analyze said concept. To do so, we must build a whole theory.
@@ -872,7 +874,7 @@ Now, for the important part of our introduction to ergodicity: how its basic def
             \draw[red!70!black, line width=3pt] (0.45,0) -- (0.95,0);
             \draw[red!70!black, line width=3pt] (1.85,0) -- (2.45,0);
             \draw[red!70!black, line width=3pt] (3.2,0) -- (3.75,0);
-            \node[red!70!black, font=\small, below] at (2.1,-0.35) {$\{g\leq l\}$};
+            \node[red!70!black, font=\small, below] at (2.1,-0.10) {$\{g\leq l\}$};
             \node[font=\small, align=center] at (2.1,-1.2)
                 {$0<\mu(\{g\leq l\})<1$:\\g is not a.e.\ constant};
 
@@ -910,4 +912,297 @@ Now, for the important part of our introduction to ergodicity: how its basic def
     the aforementioned set is called the sub-level set, and is the set of points for which the function is lower than some quantity. To be convinced of such a proposition, look at \autoref{fig:sublevel_sets}. 
     
     Knowing the aforementioned proposition is true, let's prove the statement by contradiction. RAA if $f^*$ is not constant almost everywhere, then, per the last proposition,  $\exists l\in\mathbb{R}|0<\mu(\{x\in M|f^*(x)\leq l\})<1$. We call this sub-level set $A_l$. The existence of such an $A_l$, though, is not possible, since $A_l$ is invariant. In fact, excluding the "bad" points for which there is no $f^*(x)$, we can take a point $y$ in $T^{-1}A_l$. Its presence in $A_l$ implies $T(y)\in A_l$, but that implies (and is implied by) $f^*(T(y))\leq l$ since $f^*$ is invariant. But this means $y\in A_l$, so $T^{-1}A_l=A_l \mod\mu$, so $A_l$ is indeed invariant. Then, I can use 5.: $A_l$ being invariant implies its measure is either 0 or 1, but $A_l$ the hypothesis was the exact opposite of that, so we reached a contradiction.
+\end{proof}
+
+\section{Ergodicity for our special examples}
+In this section, we will verify whether the examples analyzed in this course are or not ergodic.
+
+\begin{itemize}
+    \item \textbf{Rotations of the circle:} Let's start from the rotations on the circle \begin{equation*}
+    R_{\alpha}: \Pi^1\rightarrow\Pi^1
+    \end{equation*} 
+    
+    If $\alpha\in\mathbb{Q}$, the system is not ergodic. This is proven by taking $\alpha=\frac{p}{q}$, with p and q co-primes; we proved that in such case $f(x)=sin(2\pi qx)$ is invariant, and we may also notice that $f\in L^1$; so, the system is not ergodic, because of the condition 3. of the last proposition.
+    
+    As for $\alpha\in\mathbb{R}\setminus\mathbb{Q}$, we may use 4. of the last proposition.  Take \begin{equation*}
+    f\in L^2(\Pi^1, Leb),\, f=\sum_{\alpha\in\mathbb{Z}}\hat{f}_ke_k,\,e_k(x)=e^{2\pi i k x}
+    \end{equation*}
+    Notice that this is any $f\in L^2$, and so the conditions are not demanding. We have already proven that, for such an f, \begin{equation*}
+        f\circ R_{\alpha}=f\Rightarrow f=f_0=\int_{\Pi^1}fdLeb
+    \end{equation*}
+    so, we have satisfied the fourth definition of ergodicity, which is that any $f\in L^2$, invariant is constant. 
+    
+    \item HW Prove the ergodicity of $T_{\gamma}: \Pi^d\rightarrow\Pi^d$ under the condition that $\{1, \gamma_1,...,\gamma_d\}$ are rationally independent;
+    \item HW Same for the Kronecker flow $\phi^t_{\omega}:\Pi^d\rightarrow\Pi^d$ with $\{w_1,...,w_d\}$ rationally independent\footnote{During the lectures he gave a sketch of the proof, which is the following. Forgive me for the lack of precision: consider the torus with the Kronecker flow, and then take a cross section (one facet of the torus). There, you will have a dense trajectory if your trajectory is dense, so, using our usual notation, $\Pi^d=M,\, M_0=\Pi^{d-1}$. The first return map is ergodic, so it has no trivial invariant sets; suppose $A\subseteq \Pi^d$ is invariant, then, if you project it on $M_0$, if (and only if) $A$ is invariant the same holds for $A'$, so $A'$ (the projection onto $M_0$ in direction $\omega$) must be invariant with respect to the first return map. So, $A'=M_0 \mod Leb_{M_0}$. We must prove that $A$ is the entire torus, not just a big thick line on it, but it's only possible to have the full space or else it cannot be invariant, since the Kronecker flow would just move it and so $\phi^t A\neq A$ in general. 
+    
+    You could also re-adapt the Fourier proof, which is probably easier; %Nota per Yuri: io qui ho praticamente lasciato quello che avevo scritto a lezione. Non ci ho voluto mettere mano. Non so se vogliamo lasciare meno idee o più idee, o mettere un'immagine o chessoio. Per dire, Paolo nei suoi appunti l'ha proprio silurata questa parte.
+    }; 
+
+    \begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1]
+        % x position of index k: 0.55 k.  Height of a coefficient: 1.6 * value.
+
+        % ================= Top: coefficients of f =================
+        \draw[-{Stealth}, gray] (-4.8,0) -- (4.9,0) node[right, font=\small] {$k$};
+        \draw[-{Stealth}, gray] (0,-0.1) -- (0,1.9) node[above, font=\small] {$|\hat f_k|$};
+        \node[font=\small, anchor=east] at (-5.0,1.0) {$f$};
+
+        % indices that are not multiples of 4 (orange: must vanish)
+        \foreach \k/\v in {-7/0.2,-6/0.25,-5/0.3,-3/0.4,-2/0.5,-1/0.6,
+                           1/0.55,2/0.45,3/0.38,5/0.28,6/0.22,7/0.18} {
+            \draw[orange!80!black, thick] ({0.55*\k},0) -- ({0.55*\k},{1.6*\v});
+            \fill[orange!80!black] ({0.55*\k},{1.6*\v}) circle (1.6pt);
+        }
+        % indices that are multiples of 4 (blue)
+        \foreach \k/\v in {-8/0.5,-4/0.6,0/0.9,4/0.55,8/0.45} {
+            \draw[blue!70!black, thick] ({0.55*\k},0) -- ({0.55*\k},{1.6*\v});
+            \fill[blue!70!black] ({0.55*\k},{1.6*\v}) circle (1.6pt);
+        }
+
+        % ================= Bottom: coefficients of f o T_2^2 (series with holes) =================
+        \begin{scope}[shift={(0,-3.6)}]
+            \draw[-{Stealth}, gray] (-4.8,0) -- (4.9,0) node[right, font=\small] {$k$};
+            \draw[-{Stealth}, gray] (0,-0.1) -- (0,1.9) node[above, font=\small] {$|\hat{(f\circ T_2^2)}_k|$};
+            \node[font=\small, anchor=east] at (-5.0,1.0) {$f\circ T_2^2$};
+
+            % holes: zero coefficients (hollow dots on the axis)
+            \foreach \k in {-8,...,8} {
+                \pgfmathparse{mod(\k,4)==0 ? 0 : 1}
+                \ifnum\pgfmathresult=1
+                    \draw[gray, fill=white] ({0.55*\k},0) circle (1.6pt);
+                \fi
+            }
+            % nonzero coefficients: \hat f_k sits at index 4k
+            \foreach \k/\v in {-8/0.5,-4/0.6,0/0.9,4/0.55,8/0.45} {
+                \draw[red!70!black, thick] ({0.55*\k},0) -- ({0.55*\k},{1.6*\v});
+                \fill[red!70!black] ({0.55*\k},{1.6*\v}) circle (1.6pt);
+            }
+            \node[font=\scriptsize, below] at (0,-0.15) {$0$};
+            \node[font=\scriptsize, below] at (2.2,-0.15) {$4$};
+            \node[font=\scriptsize, below] at (4.4,-0.15) {$8$};
+            \node[font=\scriptsize, below] at (-2.2,-0.15) {$-4$};
+            \node[font=\scriptsize, below] at (-4.4,-0.15) {$-8$};
+        \end{scope}
+
+        % ================= Comparison guides at multiples of 4 =================
+        \foreach \k in {-8,-4,0,4,8} {
+            \draw[gray, dashed, thin] ({0.55*\k},-0.25) -- ({0.55*\k},-1.7);
+        }
+        \node[font=\scriptsize, align=left, anchor=west, text width=3.6cm, fill=white, inner sep=1pt]
+            at (3.2,-1.35) {$f=f\circ T_2^2$: same coefficients at every index};
+        \node[orange!80!black, font=\scriptsize, align=left, anchor=west, text width=3.4cm]
+            at (-4.8,2.45) {orange: not multiples of $4$, so they must be $0$};
+    \end{tikzpicture}
+    \caption{Fourier coefficients of an invariant $f\in L^2$ (only coefficients, no curves).
+    Top: the coefficients of $f$. Bottom: those of $f\circ T_2^n$ (here $n=2$): since
+    $e_k\circ T_2^n=e_{2^nk}$, the coefficient $\hat f_k$ moves to index $2^nk$ and all other
+    positions are $0$ (hollow dots), a Fourier series with holes. If $f=f\circ T_2^n$ the two rows
+    must coincide, so the coefficients at indices that are not multiples of $2^n$ vanish. Since this holds
+    for every $n$, and $\hat f_{2^nk}=\hat f_k\to0$ by Riemann--Lebesgue, only the index $0$ can survive:
+    $f$ is constant.}
+    \label{fig:doubling_fourier}
+\end{figure}
+
+    \item \textbf{Doubling map:} Lastly, we will analyze the doubling map on the torus:\begin{equation*}
+    T_2: \Pi^1\rightarrow\Pi^1
+    \end{equation*}
+    
+    To do so, let's take an $f\in L^2$ which is also invariant. We may take its Fourier transform \begin{equation*}
+    f=\sum_{k\in\mathbb{Z}}\hat{f_k}e_k,\, e_k=e^{2i\pi kx}
+    \end{equation*} 
+    and then the composition \begin{equation*}
+    f\circ T_2=\sum_{k\in\mathbb{Z}}\hat{f_k}(e_k\circ T_2),\,e_k(T_2(x))=e^{2\pi i kx 2}
+    \end{equation*}
+    Now, notice that applying $T_2$ n times makes that last 2 become $2^n$, so you can write \begin{equation*}
+    e_k(T_2^n(x))=e_{2^nk}(x)\Rightarrow f\circ T^n_2=\sum_{k\in\mathbb{Z}}\hat{f_k}e_{2^nk}
+    \end{equation*}
+    But, since f is invariant: \begin{equation*}
+    f=f\circ T_2^n \mod\mu\Rightarrow \forall k,\,\hat{f_k}=\widehat{(f\circ T^n_2)}_{2^nk}=\hat{f}_{2^nk}
+    \end{equation*}
+    But, by using the Riemann-Lebesgue theorem, we may observe that \begin{equation*}
+        \lim_{n\rightarrow\infty}\hat{f}_{2^nk}=0\,\forall k\neq0
+    \end{equation*}
+    Since the invariance is true by hypothesis, it must be true that $\hat{f}_k=0,\,k\neq0$ (as shown in \autoref{fig:doubling_fourier}), which means that any invariant function is a constant. So T is ergodic by the fourth assertion of the proposition.
+\end{itemize}
+
+\begin{observation}
+    The definiton of ergodicity implies that each trajectory visits all places; we know the statistics of such a thing because the spatial average must be the same as the time average: in this way, you know in which ways it visits points, because \begin{equation*}
+    \frac{1}{n}\sum_{k=0}^{n}1_A(T^k(x))\rightarrow\int 1_A d\mu=\mu(A)
+    \end{equation*}
+    so, we may deduct that $\frac{1}{n}\sum_{k=0}^{n}1_A(T^k(x))$ is the frequency for which A is visited. This is made obvious if it is made explicit that\begin{equation*}
+        \sum_{k=0}^{n}1_A(T^k(x))=\#\{k\in[0, n-1]|T^{k}(x)\in A\}
+    \end{equation*} % per Yuri: a me quest'osservazione messa giù come l'ha messa giù lui mi ha abbastanza perplesso, non so se vuoi renderla un po' più chiara
+\end{observation}   
+\begin{observation}
+    In all reasonable spaces (LCSM+all open sets have positive measure) ergodicity implies topological transitivity. 
+    In fact, for each $U$ and $U'$ open sets you may define $M_U=\{x\in M|O(x)\cap U\neq \emptyset\},\, \mu(M_U)=1$, same for $U'$, so $\mu(M_U\cap M_{U'})=1$. This means that almost all initial conditions visit any open set, which implies density of all trajectories; to prove so, take $\{U_k\}_{k\in\mathbb{N}}$ basis of topology, and by using the same reasoning as before, $\mu(\bigcap_{k\in\mathbb{N}}M_{U_k})=1$. But, by definition of basis of the topology, if $O(x)$ intersects all $U_k$, then it intercepts any open set; in other words, ergodicity implies that almost all orbits are dense.
+\end{observation}
+
+Let's go back to the stochastic interpretation of dynamical systems.
+
+\section{Statistical interpretation of ergodicity}
+
+A random variable is a random object which is a number, and $\mathbb{P}(A)$ in the probabilistic sense is exactly the same thing as the measure $\mu(A)$\footnote{As already stated, there is a whole theory behind this simple assertion.}. In this context, when you have a function $f:M\rightarrow\mathbb{R}$, depending on the initial conditions, you will have some $f(x)$ which is as uncertain as the initial conditions (which, in reality, are always uncertain), meaning that $f(x)$ is, in the probabilistic sense, a random variable.
+
+Then, we may also translate in probability theory the idea of concatenating with a DS: f expresses a random quantity now, while $f\circ T^n$ expresses the same quantity at time $n$, as $T^n$ goes from M into M itself. 
+
+Recalling that \begin{equation*}
+\forall \bar{f}\in L^1, f^*(x)=\lim_{n\rightarrow\infty}\frac{1}{n}\sum_{k=0}^{n-1}(f\circ T^k)(x)=\int_M fd\mu=const.
+\end{equation*} 
+we may also define the expected value as that last term: $\int_M fd\mu$ is called the expected value (expectation) of f. Also, notice that, because of invariability, $\int_M f\circ T^nd\mu=\int_M fd\mu$, or $<f\circ T^n>=<f>$ to use a notation that will probably be more familiar to the reader. This is the law of large numbers.
+
+\subsection{The law of large numbers}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[x=0.19cm, y=4cm]
+        % x: n from 0 to 50, y: A_n from 0 to 1
+
+        % axes
+        \draw[-{Stealth}, gray] (0,0) -- (52,0) node[right, font=\small] {$n$};
+        \draw[-{Stealth}, gray] (0,0) -- (0,1.12) node[above, font=\small] {$A_n$};
+        \foreach \v/\l in {0/0, 0.5/{\frac12}, 1/1} {
+            \draw[gray] (-0.5,\v) -- (0.5,\v);
+            \node[left, font=\scriptsize] at (-0.8,\v) {$\l$};
+        }
+        \foreach \n in {10,20,30,40,50} {
+            \draw[gray] (\n,-0.01) -- (\n,0.01);
+            \node[below, font=\scriptsize] at (\n,-0.01) {$\n$};
+        }
+
+        % epsilon band around E(X_0) = 1/2, eps = 0.1
+        \fill[green!50!black, opacity=0.12] (0,0.4) rectangle (50,0.6);
+        \draw[green!50!black, dashed] (0,0.6) -- (50,0.6)
+            node[right, font=\scriptsize] {$\frac12+\epsilon$};
+        \draw[green!50!black, dashed] (0,0.4) -- (50,0.4)
+            node[right, font=\scriptsize] {$\frac12-\epsilon$};
+        \draw[red!70!black, thick] (0,0.5) -- (50,0.5)
+            node[right, font=\scriptsize, red!70!black] {$\mathbb{E}(X_0)$};
+
+        % three realizations of A_n (running means of fair coin tosses)
+        % path 1: tosses 1 1 0 1 0 0 1 0 1 1 ... (blue)
+        \draw[blue!70!black, thick] plot[smooth] coordinates
+            {(1,1) (2,1) (3,0.667) (4,0.75) (5,0.6) (6,0.5) (8,0.571) (10,0.6) (14,0.571)
+             (18,0.556) (22,0.545) (26,0.538) (30,0.533) (36,0.528) (42,0.524) (50,0.52)};
+        % path 2: starts with tails (red-brown)
+        \draw[orange!80!black, thick] plot[smooth] coordinates
+            {(1,0) (2,0) (3,0.333) (4,0.25) (5,0.4) (6,0.333) (8,0.375) (10,0.4) (14,0.429)
+             (18,0.444) (22,0.455) (26,0.462) (30,0.467) (36,0.472) (42,0.476) (50,0.48)};
+        % path 3: close to 1/2 early on (purple)
+        \draw[purple!70!black, thick] plot[smooth] coordinates
+            {(1,1) (2,0.5) (3,0.333) (4,0.5) (5,0.6) (6,0.667) (8,0.625) (10,0.6) (14,0.5)
+             (18,0.5) (22,0.5) (26,0.5) (30,0.5) (36,0.5) (42,0.5) (50,0.5)};
+
+        % first tosses of the blue path
+        \node[font=\scriptsize, anchor=west] at (0,-0.2)
+            {tosses of the blue path: $X_0,X_1,\dots=\ 1,\ 1,\ 0,\ 1,\ 0,\ 0,\ 1,\ 0,\ 1,\ 1,\dots$};
+    \end{tikzpicture}
+    \caption{Weak law of large numbers for fair coin tosses ($X_k=1$ for heads, $0$ for tails, $\mathbb{E}(X_0)=\frac12$).
+    Each curve is the running average $A_n$ for one sequence of tosses. For small $n$ the averages fluctuate wildly,
+    but as $n$ grows the probability that $A_n$ lies outside the band $\frac12\pm\epsilon$ tends to $0$.}
+    \label{fig:wlln_coins}
+\end{figure}
+
+\begin{theorem}[Weak law of large numbers]
+    If you have some independent random variables $X_n$ drawn from the same distribution, then \begin{equation*}
+    A_n=\frac{1}{n}\sum_{k=0}^{n-1}X_k\underset{\mathbb{P}}{\rightarrow} \mathbb{E}(X_0)=<X_0>
+    \end{equation*}
+    where the convergence is in probability, meaning that $\forall\epsilon\, \mathbb{P}(|A_n-\mathbb{E}(X_0)|>\epsilon)\rightarrow 0$.
+\end{theorem}
+
+An example of that using coin tosses is shown in \autoref{fig:wlln_coins}.
+
+\begin{theorem}[Strong law of large numbers]
+    If you have some independent random variables $X_n$ drawn from the same distribution, then \begin{equation*}
+    A_n=\frac{1}{n}\sum_{k=0}^{n-1}X_k\underset{\mathbb{P}}{\rightarrow} \mathbb{E}(X_0)
+    \end{equation*} 
+    almost surely, meaning that for $P-a.e. \omega$ (where omega is x), $A_n(\omega)\rightarrow \mathbb{E}(X_0)$.
+\end{theorem}
+
+Ergodicity is the nothing short of the law of large numbers for the set of random variables given by the time evolutions, meaning that a system is ergodic if for every observable, the set given by it and the time evolutions satisfies the strong law of large numbers. 
+
+In ergodic theory, an invertible dynamical system is any dynamical system for which $\exists M_1^t, M_2^t \forall t$ with $\mu(M_1^t)=\mu(M_2^t)=1$ such that $\phi^t|_{M^t_1}: M_1^t\rightarrow M_2^t$ is a bijection up to 0-measure sets. 
+
+HW in the case of a map, show that T invertible in the sense of ergodic theory implies $\exists M', \mu(M')=1$ such that $T|_{M'}:M'\rightarrow M'$ is a bijection. Idea: the bad points are $M\setminus M_1^t$ and $M\setminus M_2^t$. For a discrete dynamical system, t is in $\mathbb{Z}$, so throw them away as they are a countable quantity.
+
+\begin{proposition}
+    Suppose $(M, \mu, T)$ is an invertible MPDS, $\mu(M)=1$, then the forward and past averages \begin{equation*}
+        f^{\pm}=\lim_{n\rightarrow\infty}\frac{1}{n}\sum_{k=0}^{n-1}f(T^{\pm k}(x))
+    \end{equation*}
+    coincide for $\mu-a.e.\,x\in M$.\footnote{notice we did not assume ergodicity.}
+\end{proposition}
+\begin{proof}
+    Set $A^+=\{x\in M|f^+(x)>f^-(x)\}$. We want to show that $\mu(A^+)=0$. 
+
+    Notice that $A^+$ is invariant because $f^+$ and $f^-$ are (we havel already proven that for $f^+$ and it's almost the same proof for its counterpart.\footnote{HW}).
+    
+    Now, we will proceed by contradiction. RAA Suppose $\mu(A^+)>0$, and also restrict everything to $A^+$: the DS $(A^+, \mu_{A^+}, T|_{A^+})$, which makes sense because of invariability; in fact, you get $T|_{A+}: A^+\rightarrow A^+$, which is also invertible. Analogously, consider $(A^+, \mu_{A^+}, T^{-1}|_{A^+})$.
+
+    So, $0<\int_{A^+}(f^+-f^-)d\mu=\int_{A^+}f^+d\mu-\int_{A^+} f^-d\mu$. But the second property of Birkhoff's theorem applies to both, so they are both equal to $\int_{A^+}fd\mu$, which implies \begin{equation*}
+        0<\int_{A^+}(f^+-f^-)d\mu=\int_{A^+}f^+d\mu-\int_{A^+} f^-d\mu=\int_{A^+}fd\mu-\int_{A^+}fd\mu=0\Rightarrow 0<0
+    \end{equation*}
+    so, a contradiction. The same procedure can be done with $A^-$. 
+    
+    This concludes our proof because it means that it means that $f^+$ and $f^-$ are equal almost everywhere.
+\end{proof}
+
+\begin{proposition}\footnote{Initially given as an exercise, so if anything is not precise it's due to the fact that it was not supposed to be done in class.}
+    Suppose $f\in L^1, f>0\,\mu-a.e.$, then $f^*>0\,\mu-a.e.$.
+\end{proposition}
+\begin{proof}
+    Clearly, $\nexists x$ such that $f^*<0$\footnote{Technically, we are discarding all points $f(x)<0$, so it's almost everywhere as per hypothesis. In general, you may deal with zero-measure sets as if they do not exist, and that is what we are doing here.}.
+    
+    RAA $\exists A,\,\mu(A)>0$ such that $\forall x\in A,\, f^*(x)=0$. A is the level set of an invariant function, so it is invariant, so we can restrict the dynamical system $(A, \mu|_{A}, T|_A)$; at this point, we must notice that \begin{equation*}
+        f^*|_A=0\mod\mu\Rightarrow0=\int_A f^*d\mu=\int_A fd\mu>0
+    \end{equation*}
+    
+    Notice that what saves the day is the preservation of measure. %io mi ero segnato così e ha senso per birkhoff, però non è nelle ipotesi. è sottinteso immagino?
+\end{proof}
+
+\begin{lemma}
+    Under the above assumptions, $\forall f\in L^1$: \begin{equation*}
+        ||f^*||_1\leq||f||_1 \left(\iff\int|f^*|d\mu\leq\int|f|d\mu\right)
+    \end{equation*}
+\end{lemma}
+\begin{proof}
+    First, we must use the triangular inequality to say: \begin{equation*}
+        \left|\frac{1}{n}\sum_{k=0}^{n-1}f(T^{k}(x))\right|\leq\frac{1}{n}\sum_{k=0}^{n-1}\left|f(T^{k}(x))\right|
+    \end{equation*}
+    Now, notice that  $|f(T^{k}(x))|=(|f|\circ T^k)(x)$.
+    
+    Where it exists, we may take the limit and get \begin{equation*}
+        |f^*(x)|\leq|f|^*(x)
+    \end{equation*}
+    So, by using this result: \begin{equation*}
+        ||f^*||=\int |f^*|d\mu\leq\int|f|^*d\mu\mathrel{\smash[b]{\underset{\raisebox{-0.3ex}{\scriptsize\text{Birkhoff}}}{=}}}\int|f|d\mu=||f||
+    \end{equation*}
+\end{proof}
+
+\begin{proposition}
+    If $\mathcal{S}$ is a dense vector subspace of $L^1$ and $f^*=const.\,\forall f\in\mathcal{S}$, then the dynamical system is ergodic. 
+\end{proposition}
+\begin{proof}
+    Take $f\in L^1$, we'll prove that $f^*=const.$, which is one of the definitions of ergodicity.
+    
+    By density: \begin{equation*}
+    \exists f_n\in\mathcal{S}| f_n\underset{||\cdot||_1}{\rightarrow} f
+    \end{equation*}
+    
+    By hypothesis, as $f_n$ is in $\mathcal{S}$, $f^*_n=const.=\bar{f}_n\in\mathbb{R}\mod\mu$. We will then use the fact that $\bar{f}_n$ is a Cauchy sequence. In fact,\begin{equation*}
+    |\bar{f_n}-\bar{f_m}|=\left|\int f_nd\mu-\int f_md\mu\right|\leq \int |f_n-f_m|=||f_n-f_m||
+    \end{equation*} by Birkhoff and the triangular inequality. But $f_n$ was Cauchy in $L^1$ as $L^1$ is complete, $\bar{f_n}$ is a Cauchy sequence.
+
+    As $\bar{f_n}$ is a Cauchy sequence, $\exists c\in\mathbb{R}| \lim_{n\rightarrow\infty}\bar{f_n}=c$.
+
+    Now, \begin{equation*}
+    ||f^*-c||\leq ||f^*-f_n^*||+||f_n^*-c||
+    \end{equation*}
+    where we used the calculus trick to add and subtract a quantity and then use the triangular inequality. By the lemma, the first term is less than $||f-f_n||$, while the second one is, by definition, equal to $||\bar{f}_n-c||$, so \begin{equation*}
+    ||f^*-c||\leq||f-f_n||+||\bar{f}_n-c||
+    \end{equation*}
+    
+    Finally, for any $\epsilon>0$, choose $n=n(\epsilon)$ such that $||f-f_n||<\epsilon/2$ and $||\bar{f}_n-c||<\epsilon/2$, which can be done because they both converge. So, basically: \begin{equation*}
+        ||f^*-c||\leq \epsilon \forall \epsilon>0\Rightarrow f^*=c=const.
+    \end{equation*}
 \end{proof}
