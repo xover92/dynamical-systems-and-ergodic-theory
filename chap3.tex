@@ -1206,3 +1206,222 @@ HW in the case of a map, show that T invertible in the sense of ergodic theory i
         ||f^*-c||\leq \epsilon \forall \epsilon>0\Rightarrow f^*=c=const.
     \end{equation*}
 \end{proof}
+
+\begin{definition}
+    A measure preserving dynamical system ($\mu(M)=1$) is mixing if for every measurable $A, B\subseteq M$ \begin{equation*}
+        \lim_{t\rightarrow\infty}\mu(\phi^{-t}A\cap B)=\mu(A)\mu(B)
+    \end{equation*}
+\end{definition}
+
+This definition makes sense in the context of probability theory: let's try to link the two.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1]
+        % ================= Left: Omega, A and B (probability = area / 12) =================
+        \fill[blue!4] (0,0) rectangle (4,3);
+        \draw[thick] (0,0) rectangle (4,3);
+        \node[font=\small] at (0.35,2.7) {$\Omega$};
+
+        % A (extends outside B), B, and A cap B
+        \draw[red!70!black, thick, fill=red!15, fill opacity=0.6] (2,1) rectangle (3.5,2.8);
+        \node[red!70!black, font=\small] at (3.75,2.55) {$A$};
+        \draw[blue!70!black, thick, fill=blue!15, fill opacity=0.6] (1,0.5) rectangle (3,2.5);
+        \node[blue!70!black, font=\small] at (1.5,0.9) {$B$};
+        \fill[purple!60, opacity=0.5] (2,1) rectangle (3,2.5);
+        \node[font=\scriptsize] at (2.5,1.75) {$A\cap B$};
+
+        \node[font=\small, align=center] at (2,-0.7)
+            {$\mathbb{P}(\Omega)=1$, $\mathbb{P}(B)=\frac{4}{12}$, $\mathbb{P}(A\cap B)=\frac{1.5}{12}$};
+
+        % ================= Arrow: "we know we are in B" =================
+        \draw[-{Stealth[length=2.5mm]}, thick] (4.4,1.5) -- (5.9,1.5);
+        \node[font=\small, align=center] at (5.15,2.1) {we are\\in $B$};
+
+        % ================= Right: B becomes the whole space (scaled by 1.5) =================
+        \begin{scope}[shift={(6.4,-0.0)}]
+            \fill[blue!15, opacity=0.6] (0,0) rectangle (3,3);
+            \draw[blue!70!black, thick] (0,0) rectangle (3,3);
+            \node[blue!70!black, font=\small] at (0.4,2.65) {$B$};
+
+            % A cap B, scaled by 1.5 with respect to the corner of B:  x in [1.5,3], y in [0.75,3]
+            \fill[purple!60, opacity=0.5] (1.5,0.75) rectangle (3,3);
+            \draw[purple!70!black, thick] (1.5,0.75) rectangle (3,3);
+            \node[font=\scriptsize] at (2.25,1.9) {$A\cap B$};
+
+            \node[font=\small, align=center] at (1.5,-0.7)
+                {$\mathbb{P}(B\mid B)=1$,\quad
+                 $\mathbb{P}(A\mid B)=\dfrac{\mathbb{P}(A\cap B)}{\mathbb{P}(B)}=\dfrac{1.5}{4}$};
+        \end{scope}
+
+        % what is discarded (left panel, faded cross on the part of A outside B)
+        \draw[gray, thin] (3.0,2.5) -- (3.5,2.8) (3.0,1.0) -- (3.5,1.0);
+    \end{tikzpicture}
+    \caption{Conditional probability. Left: probabilities are areas in $\Omega$ (total area $1$).
+    Once we know that the outcome is in $B$, everything outside $B$ is irrelevant, and $B$ itself
+    must become the whole space, with total measure $1$. Right: $B$ is rescaled by the factor $1/\mathbb{P}(B)$.
+    The part of $A$ that survives is $A\cap B$, whose new measure is $\mathbb{P}(A\cap B)/\mathbb{P}(B)=\mathbb{P}(A\mid B)$.}
+    \label{fig:conditional_probability}
+\end{figure}
+
+Take $(\Omega, \mathcal{A}, \mathbb{P})$, a probability space where $\mathcal{A}$ is the $\sigma$-algebra, a concept we will not use. In this interpretation, conditional probability involves two sets and is given by \begin{equation*}
+    P(A|B)=\frac{P(A\cap B)}{P(B)}
+\end{equation*}
+where $P(A|B)$ is the probability of A given B; to make it make sense, refer to \autoref{fig:conditional_probability}.
+
+In this context, the definition takes the form of \begin{equation*}
+    \lim_{t\rightarrow\infty}\mu(\phi^{-t}A|B)=\mu(A)=\lim_{t\rightarrow\infty}\mu(\phi^{-t}A)
+\end{equation*}
+assuming that B has positive measure. The last passage is true because it is a MDPS.
+
+Remember the definition of independent events: 
+\begin{definition}
+    A, B are independent when \begin{equation*}
+        P(A\cap B)=P(A)P(B)
+    \end{equation*} 
+    which is the same as saying $P(A|B)=P(A)$
+\end{definition}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1]
+        % Three snapshots of the cup M (square of side 3, shifted by 4.4).
+        % Coffee = brown, milk = light. Coffee is always 30% of the area.
+
+        % ================= t = 0 =================
+        \begin{scope}
+            \fill[yellow!15] (0,0) rectangle (3,3);
+            \fill[brown!70!black] (0,0) rectangle (0.9,3);
+            \draw[thick] (0,0) rectangle (3,3);
+            \draw[white, thick, dashed] (0.45,1.5) circle (0.35);
+            \node[font=\small] at (1.5,-0.45) {$t=0$};
+            \node[font=\scriptsize, align=center] at (1.5,-1.0) {window $A$:\\only coffee};
+        \end{scope}
+
+        \draw[-{Stealth[length=2.5mm]}, thick] (3.25,1.5) -- (4.15,1.5);
+
+        % ================= intermediate time =================
+        \begin{scope}[shift={(4.4,0)}]
+            \fill[yellow!15] (0,0) rectangle (3,3);
+            \begin{scope}
+                \clip (0,0) rectangle (3,3);
+                \begin{scope}[rotate around={25:(1.5,1.5)}]
+                    \foreach \i in {-8,...,8} {
+                        \fill[brown!70!black] ({\i*1.0},-5) rectangle ({\i*1.0+0.3},5);
+                    }
+                \end{scope}
+            \end{scope}
+            \draw[thick] (0,0) rectangle (3,3);
+            \draw[red!70!black, thick, dashed] (0.45,1.5) circle (0.35);
+            \node[font=\small] at (1.5,-0.45) {$t$ intermediate};
+            \node[font=\scriptsize, align=center] at (1.5,-1.0) {window $A$:\\some coffee, some milk};
+        \end{scope}
+
+        \draw[-{Stealth[length=2.5mm]}, thick] (7.65,1.5) -- (8.55,1.5);
+
+        % ================= large time =================
+        \begin{scope}[shift={(8.8,0)}]
+            \fill[yellow!15] (0,0) rectangle (3,3);
+            \begin{scope}
+                \clip (0,0) rectangle (3,3);
+                \begin{scope}[rotate around={25:(1.5,1.5)}]
+                    \foreach \i in {-25,...,25} {
+                        \fill[brown!70!black] ({\i*0.3},-5) rectangle ({\i*0.3+0.09},5);
+                    }
+                \end{scope}
+            \end{scope}
+            \draw[thick] (0,0) rectangle (3,3);
+            \draw[red!70!black, thick, dashed] (0.45,1.5) circle (0.35);
+            \node[font=\small] at (1.5,-0.45) {$t$ large};
+            \node[font=\scriptsize, align=center] at (1.5,-1.0) {window $A$: about $30\%$ coffee,\\the same as the whole cup};
+        \end{scope}
+
+        % ================= formula =================
+        \node[font=\small, align=center] at (6.4,-2.1)
+            {$\dfrac{\mu(B\cap\phi^{-t}A)}{\mu(A)}=\text{coffee fraction in }A\text{ at time }t
+              \;\longrightarrow\;\mu(B)$};
+    \end{tikzpicture}
+    \caption{Mixing as loss of memory, with coffee in milk. The brown region is the initial set $B$ (coffee),
+    the dashed circle is a window $A$. The points that are in $A$ at time $t$ are those that started in $\phi^{-t}A$,
+    and the fraction of them that started as coffee is $\mu(B\cap\phi^{-t}A)/\mu(A)$.
+    As the coffee is stretched into thinner and thinner filaments, this fraction tends to $\mu(B)$ for every
+    window $A$: no trace of where the coffee started is left, which is the independence
+    $\mu(B\cap\phi^{-t}A)\to\mu(A)\mu(B)$.}
+    \label{fig:mixing_coffee}
+\end{figure}
+
+So, the definition is saying that, for any two sets, at the limit they are independent. But \begin{equation*}
+    \phi^{t}A=\{x_0\in M|\phi^t(x_0)\in A\}
+\end{equation*} 
+so, we are considering the initial conditions that will lead to A in time t. In the statistical interpretation of DS, mixing can be described by loss of memory (of initial conditions). A good way to see this is to imagine the fractions as coffee and milk, before and after mixing, as shown in \autoref{fig:mixing_coffee}. %controllala sta figura, è l'esempio che ha fatto lui ma la figura sono indeciso se mi convince
+
+For simplicity, for now on we will work with maps only.
+
+\begin{observation}
+    If T is invertible, then the definition of mixing is the same as saying \begin{equation*}
+        \mu(A\cap T^n B)\rightarrow_{n\rightarrow\infty}\mu(A)\mu(B)
+    \end{equation*}
+\end{observation}
+\begin{proof}
+    \begin{equation*}
+        \mu(A\cap T^nB)=\mu(T^{-n}(A\cap T^nB))=\mu(T^nA\cap B)
+    \end{equation*} by using both invertibility and the preservation of measure.
+\end{proof}
+
+Heuristically, mixing should imply ergodicity, because a mixing system is not decomposable. Let's prove it.
+
+\begin{proposition}
+    Mixing implies ergodicity.
+\end{proposition}
+\begin{proof}
+    Suppose A is an invariant set($T^{-1} A=A\mod\mu$); if you use the definition of mixing with A=B, you get \begin{equation*}
+        \mu(T^{-n}A\cap A)\rightarrow_{n\rightarrow\infty}(\mu(A))^2\Rightarrow\mu(A)\in\{0, 1\}
+    \end{equation*}
+    where the last passage is true because $\mu(T^{-n}A\cap A)=\mu(A)$.
+\end{proof}
+
+\begin{proposition}
+    $(M, \mu, T)$ mixing $\iff\forall f, g\in L^2,\,\lim_{n\rightarrow\infty}\int_M (f\circ T^n)gd\mu=\int_M fd\mu\int_M gd\mu$
+\end{proposition}
+\begin{proof}
+    We wil note prove $\Leftarrow$ as it is obvious (use $f=1_A, g=1_B$, remember $1_A\circ T^n=1_{T^{-n}A}$).
+
+    As per $\Rightarrow$: 
+    \begin{equation*}
+    \forall f, g\in L^2\,\lim_{n\rightarrow\infty}\int_M (f\circ T^n)gd\mu=\int_M fd\mu\int_M gd\mu
+    \end{equation*}
+    is definitely true for simple functions (simple functions are those that are finite linear combinations of indicator functions, also called step functions), because of bilinearity. The actual result is proven by definition of integral\footnote{This is what he said, I guess it's not that important. He also said that the actual proof would have come from a later proposition.}.
+\end{proof}
+
+Another\footnote{The professor said better.} interpretation in the sense of statistical properties of dynamical systems involves random variables. Rename $X=f$ and also $X_n=f\circ T^n,\, Y=g$. 
+
+Then $\forall f, g\in L^2\,\lim_{n\rightarrow\infty}\int_M (f\circ T^n)gd\mu=\int_M fd\mu\int_M gd\mu$ becomes \begin{equation*}
+    E(X_n Y)\rightarrow E(X)E(Y)=E(X_n)E(Y)\iff E((X_n-E(X_n)))(Y-E(Y))\rightarrow 0
+\end{equation*}
+so, \begin{equation*}
+    E(X_nY)-E(X_n)E(Y)\rightarrow 0
+\end{equation*}
+which means that the covariance decays to 0: for this reason, mixing is sometimes called decay of correlation.
+
+\begin{proposition}
+    Let's define $L_0^2=\{f\in L^2|\int fd\mu=0\}$. $(M, \mu, T)$ is mixing $\underset{1}{\iff}\forall f\in L^2_0, \forall g\in L^2,\, \int (f\circ T^n)gd\mu\rightarrow0\underset{2}{\iff}$ the same is true $\forall f, g \in L^2_0$
+\end{proposition}
+\begin{proof}
+    We really only have to prove $\underset{1}{\Leftarrow}$. %boh lui ha fatto così
+    
+    We call \begin{equation*}
+        f_0=f-\int fd\mu=f-\bar{f}
+    \end{equation*}
+    which is obviously in $L^2_0$. So, our hypothesis implies $\int (f_0\circ T^n)gd\mu\rightarrow 0$.
+    
+    But \begin{equation*}
+        \int (f_0\circ T^n)gd\mu=\int (f\circ T^n)gd\mu-\int (\bar{f}\circ T^n)gd\mu
+    \end{equation*}
+    But because it is measure preserving you can write \begin{equation*}
+        \int (\bar{f}\circ T^n)gd\mu=\bar{f}\int gd\mu
+    \end{equation*}
+    By hypothesis, then, \begin{equation*}
+        \int (f\circ T^n)gd\mu-\bar{f}\int gd\mu\rightarrow0
+    \end{equation*}
+    where, by rearranging the terms, we obtain the assertion of the last proposition.
+\end{proof}
