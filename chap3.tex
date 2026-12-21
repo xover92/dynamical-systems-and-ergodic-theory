@@ -1206,7 +1206,7 @@ HW in the case of a map, show that T invertible in the sense of ergodic theory i
         ||f^*-c||\leq \epsilon \forall \epsilon>0\Rightarrow f^*=c=const.
     \end{equation*}
 \end{proof}
-
+% forse una subsection?
 \begin{definition}
     A measure preserving dynamical system ($\mu(M)=1$) is mixing if for every measurable $A, B\subseteq M$ \begin{equation*}
         \lim_{t\rightarrow\infty}\mu(\phi^{-t}A\cap B)=\mu(A)\mu(B)
@@ -1393,7 +1393,7 @@ Heuristically, mixing should imply ergodicity, because a mixing system is not de
     is definitely true for simple functions (simple functions are those that are finite linear combinations of indicator functions, also called step functions), because of bilinearity. The actual result is proven by definition of integral\footnote{This is what he said, I guess it's not that important. He also said that the actual proof would have come from a later proposition.}.
 \end{proof}
 
-Another\footnote{The professor said better.} interpretation in the sense of statistical properties of dynamical systems involves random variables. Rename $X=f$ and also $X_n=f\circ T^n,\, Y=g$. 
+Another\footnote{The professor said "better".} interpretation in the sense of statistical properties of dynamical systems involves random variables. Rename $X=f$ and also $X_n=f\circ T^n,\, Y=g$. 
 
 Then $\forall f, g\in L^2\,\lim_{n\rightarrow\infty}\int_M (f\circ T^n)gd\mu=\int_M fd\mu\int_M gd\mu$ becomes \begin{equation*}
     E(X_n Y)\rightarrow E(X)E(Y)=E(X_n)E(Y)\iff E((X_n-E(X_n)))(Y-E(Y))\rightarrow 0
@@ -1425,3 +1425,155 @@ which means that the covariance decays to 0: for this reason, mixing is sometime
     \end{equation*}
     where, by rearranging the terms, we obtain the assertion of the last proposition.
 \end{proof}
+
+\begin{proposition}
+    \begin{enumerate}
+        \item Let $\mathcal{S}$ be a dense subspace of $L^2$, then \begin{equation*}
+            \forall f,\,g\in \mathcal{S}\,\lim_{n\rightarrow\infty}\int (f\circ T^n)gd\mu=\int fd\mu\int gd\mu \Rightarrow \text{The DS is mixing}
+        \end{equation*}
+        \item Let $\mathcal{S}_0$ be a dense subspace of $L^2_0$, then \begin{equation*}
+            \forall f, g\,\lim_{n\rightarrow\infty}\int(f\circ T^n)gd\mu=0\Rightarrow \text{The DS is mixing.}
+        \end{equation*}
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}\footnote{In this proof we introduce the notation $<f, g>=\int fgd\mu,\,f,g\in L^2(M, \mu, \mathbb{R}),\,||f||=\sqrt{<f, f>}$. Also, recall Cauchy-Schwartz: \begin{equation*}
+        |<f,g>|\leq ||f||||g||
+    \end{equation*}}
+    We will only prove 1., while the second assertion will be left as an HW. 
+    The poof is done in two steps: \begin{itemize}
+        \item[a] Prove that: \begin{equation*}
+        \lim_n<f\circ T^n,g>=<f,1><1, g>\, \forall f\in L^2, g\in\mathcal{S}
+    \end{equation*}
+        \item[b] Prove the same but $\forall f, g\in L^2$.
+    \end{itemize}
+
+    We shall start by using the triangular inequality and the fact that for any $f\in L^2,\, \exists f_n\in\mathcal{S}\underset{L^2}{\rightarrow} f$ (meaning that the $L^2$ norm goes to 0): \begin{align*}
+        |<f\circ T^n,g>&-<f,1><1,g>|\leq\\
+        |<f\circ T^n,g>&-<f_k\circ T^n,g>|+\\
+        |<f_k\circ T^n,g>&-<f_k,1><1,g>|+ \\
+        |<f_k,1><1,g>&-<f,1><1,g>|
+    \end{align*}
+    Given $\epsilon>0$, we may at this point choose k such that $||f_k-f||\leq\frac{\epsilon}{3||g||}$.
+    
+    Then, the first term \begin{equation*}
+        |<(f-f_k)\circ T^n, g>|\leq ||f-f_k\circ T^n||||g||=||f-f_k||||g||\leq \epsilon/3
+    \end{equation*}
+    by Chauchy-Schwartz and because it is a measure preserving dynamical system\footnote{For any function h in the case of a MPDS $||h\circ T^n||^2=\int|h\circ T^n|^2d\mu=\int|h|^2\circ T^nd\mu=\int|h|d\mu=||h||^2$}.
+
+    As for the third term: \begin{equation*}
+    |<f-f_k,1><1,g>|\leq||f-f_k||||1||||1||||g||\leq\frac{\epsilon}{3}
+    \end{equation*} 
+    by Cauchy-Schwartz used twice. The last two estimates are uniform in n.
+
+    By hypothesis, since k is fixed, for the second term there exists some $\bar{n}$ such that it can be less than $\frac{\epsilon}{3}$, so $\forall n\geq\bar{n}$: \begin{equation*}
+        |<f\circ T^n,g>-<f,1><1,g>|\leq \epsilon
+    \end{equation*}
+    Which proves the first step. The second step is true by taking a sequence in $\mathcal{S}$ that goes to L2 but on the g side, so basically it is the same trick.
+\end{proof}
+
+This comes in handy when trying to see if any map is mixing. For example, let's prove it for the cat map.
+
+\begin{proposition}
+    Arnold's cat map is mixing.
+\end{proposition}
+\begin{proof}
+    We'll prove that \begin{align*}
+        \int (e_j\circ T^n)e_k dLeb\rightarrow <e_j, 1><1, e_k>,\\e_j(x)=e^{2\pi (\underset{=<j,k>}{j_1x_1+j_2x_2})},\,j,k\in\mathbb{Z}^2
+    \end{align*}
+    meaning that we will use the same trick as the last proof, only this time we are doing it to the Fourier basis. Note that $T=T_A$ for the means fo this proof.
+
+    First of all, we must notice that \begin{equation*}<e_j,1>=<e_j, e_0>=\delta_{0j} \end{equation*}
+    This means that there are three possible situations:
+    \begin{itemize}
+        \item $i, j=0, \int (1\circ T^n)1dLeb=1\rightarrow1$;
+        \item $j=0$, $k\neq 0, \int (1\circ T^n)e_kdLeb=\int e_k=0\rightarrow 0$;
+        \item If $j\neq0,$ then: \begin{equation*}
+            e_j(T^n(x))=e^{2i\pi <j, Ax \mod \mathbb{Z}^2>}
+        \end{equation*}
+    \end{itemize} 
+    The only situation that gives us trouble, then, must be the last one.
+
+    Notice that we can remove the mod $Z^2$, as it's the same as saying $Ax\pm k$ for some integer k, so you do the whole $<j,Ax>+<j,k>$, where the last term is an integer, and e to an integer is 1\footnote{I'm being really brief because this has already been proven more thoroughly.}.
+
+    Then, because A is symmetric, we can move it from x to j; we also change notation for brevity's sake: \begin{equation*}
+    e^{2i\pi<j, Ax>}=e^{2i\pi <A^nj,x>}=e_{A^nj}(x)
+    \end{equation*}
+    Notice that  $\forall j\in\mathbb{Z}^2\setminus 0,\,|A^n_j|\underset{n\rightarrow\infty}\rightarrow \infty$. This is due to the fact that A has two irrational eigenvectors relative to eigenvalues $\lambda, \lambda^{-1}\notin \mathbb{Q}$. The only way to avoid going to infinity would be to accidentally be on the stable direction, but that is not possible as because j is rational. 
+
+    What ends the proof is that composing $<e_j\circ T^n, e_k>=<e_{A^nj}, e_k>$, they will be different for any n but maybe(!) one, so the whole thing is 0 for every n except maybe one value; this clearly implies that the limit is 0.
+
+    We have proven that $<f\circ T^n, g>\rightarrow<f,1>+<1,g>$ for f and g Fourier bases. So, this proof works for \begin{equation*}
+    f=\sum_{l=1}^{L}a_le_{j_l},\,g=\sum_{m=1}^{M}b_me_{k_m},\, j_l, k_m\in\mathbb{Z}^2
+\end{equation*} 
+    In other words, $\forall f,g\in span\{e_j\}_{j\in\mathbb{Z}^2}$, but $L^2=\bar{span\{e_k\}}$, so the cat map is mixing per the last proposition.
+\end{proof}
+
+HW prove that the doubling map is mixing (same idea but easier). 
+
+Also, we have proven that for some A, B $\exists n_j| R_{\alpha}^{-n_j}A\cap B=\emptyset$, so the measure of the interception is 0 which can not be $\mu(A)\mu(B)$, so, since it's not topologically mixing, the irrational rotation is not mixing either. 
+
+HW Prove that an isometry $d(T(x), T(y))=d(x, y)\forall x, y\in M$ cannot be topologically mixing.
+
+\subsection{The second principle of thermodynamics}
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1]
+        % ================= Left: macrostates on the energy surface =================
+        \draw[thick, fill=blue!4] (0,0) rectangle (5,4);
+        \node[font=\small] at (0.75,3.7) {$M=\Sigma_E$};
+
+        % M_4: almost everything (equilibrium)
+        \fill[green!50!black, opacity=0.18] (0.1,0.1) rectangle (4.9,3.0);
+        \node[green!50!black, font=\small] at (2.6,1.5) {$M_4$ (equilibrium)};
+        % M_3, M_2, M_1: increasingly small
+        \draw[orange!80!black, thick, fill=orange!30] (0.3,3.2) rectangle (2.0,3.75);
+        \node[orange!80!black, font=\scriptsize] at (1.15,3.47) {$M_3$};
+        \draw[red!70!black, thick, fill=red!25] (2.6,3.3) rectangle (3.3,3.7);
+        \node[red!70!black, font=\scriptsize] at (2.95,3.5) {$M_2$};
+        \draw[blue!70!black, thick, fill=blue!40] (4.1,3.45) circle (0.12);
+        \node[blue!70!black, font=\scriptsize, above=2pt] at (4.1,3.57) {$M_1$};
+
+        \node[font=\small, align=center] at (2.5,-0.8)
+            {$\mu(M_1)\ll\mu(M_2)\ll\mu(M_3)\ll\mu(M_4)\approx\mu(M)$};
+
+        % ================= Arrow =================
+        \draw[-{Stealth[length=2.5mm]}, thick] (5.4,2) -- (6.6,2)
+            node[midway, above, font=\small] {$\phi^t$};
+
+        % ================= Right: N_1^t = phi^t(M_1), a thin filament =================
+        \begin{scope}[shift={(7.0,0)}]
+            \draw[thick, fill=blue!4] (0,0) rectangle (5,4);
+            \node[font=\small] at (1.5,3.7) {$N_1^t=\phi^t(M_1)$};
+            \fill[green!50!black, opacity=0.18] (0.1,0.1) rectangle (4.9,3.0);
+
+            % folded filament, same measure as M_1 but spread everywhere
+            \draw[blue!70!black, line width=1.2pt, rounded corners=3pt]
+                (0.3,0.3) -- (4.7,0.3) -- (4.7,0.8) -- (0.3,0.8) -- (0.3,1.3) -- (4.7,1.3)
+                -- (4.7,1.8) -- (0.3,1.8) -- (0.3,2.3) -- (4.7,2.3) -- (4.7,2.8) -- (0.3,2.8)
+                -- (0.3,3.3) -- (4.7,3.3);
+
+            % observation window A (finite precision)
+            \draw[red!70!black, thick, dashed, fill=red!10, fill opacity=0.5] (1.9,1.0) rectangle (3.1,2.1);
+            \node[red!70!black, font=\small] at (3.4,2.35) {$A$};
+
+            \node[font=\small, align=center] at (2.5,-0.8)
+                {$\dfrac{\mu(N_1^t\cap A)}{\mu(A)}\approx\mu(N_1^t)=\mu(M_1)$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Left: the energy surface is divided into macrostates of very different size; the equilibrium
+    macrostate $M_4$ is almost the whole of $M$. Right: by Liouville, $N_1^t=\phi^t(M_1)$ has the same measure as $M_1$
+    (tiny), but by mixing it becomes a thin filament spread over $M$. With any non-pointwise precision, selecting an
+    area $A$ gives a conditional probability of being in $N_1^t$ equal to the unconditional one, $\mu(M_1)$.
+    So "reversing the velocities" of a typical point of $A$ will not bring it back to $M_1$.}
+    \label{fig:second_principle}
+\end{figure}
+This whole theory can be useful when dealing with reversability, i.e. the second principle of thermodynamics
+
+We shall use Liouville measure: think of an energy surface $M=\sum_E$ in a $\mathbb{R}^N$ phase space, as in \autoref{fig:second_principle}, $\mu(M_1)<<<<\mu(M_2)<<<<<\mu(M_3)$. 
+
+We could pick a point in $M_4$ and move inside it, where $M_4$ is the most likely macrostate, the "normal" state of a system, as, for example, could be one that describes the molecules of air in a room as spread out across the whole room.  Is it likely though to start from $M_1$ and go to $M_4$? It's unlikely to start in $M_1$, but the conditional probability is high. This is at the center of our discussion.
+
+We are going to discuss microscopical reversibility opposed to macroscopic irreversibility. You might ask yourself: what would happen if we took $M_1$ and took $N_1^t=\phi^t(M_1)$? Well, if we started there and could reverse time we could go back to $M_1$. But picking a point in $N_1$ is as unlikely as starting in $N_1$: we could in theory start in like an opposite of $N_1$, where the velocities are opposite to $N_1$, could we not? In practice, obviously not, but even in theory, $N_1$, because of mixing (Liouville is invariant), will have an horrible shape for our purposes. So, if your precision is not pointwise, because of mixing, once an area is selected, even if your precision is extremely high, getting to any macrostate is as unlikely as if you selected the whole set, or, in math: \begin{equation*}
+    \mu(\phi^{-t}(N_1^t)|A)\backsim\mu(\phi^{-t}(N^t_1)=\mu(M_1))
+\end{equation*}
